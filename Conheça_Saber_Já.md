@@ -6,9 +6,9 @@ Uma plataforma web para criar, aplicar e corrigir exames simulados, testes de co
 
 Preparar e avaliar provas pode exigir muito tempo, tanto no ensino como nas empresas:
 
-🔸 **Estudantes e candidatos** nem sempre encontram simulados com feedback rápido, o que dificulta perceber em que matérias devem concentrar o estudo.
-🔸 **Professores e formadores** gastam horas a criar perguntas, corrigir provas e organizar resultados.
-🔸 **Instituições de ensino e equipas de Recursos Humanos** precisam de formas consistentes de avaliar várias pessoas e manter os resultados documentados.
+ **Estudantes e candidatos** nem sempre encontram simulados com feedback rápido, o que dificulta perceber em que matérias devem concentrar o estudo.
+ **Professores e formadores** gastam horas a criar perguntas, corrigir provas e organizar resultados.
+ **Instituições de ensino e equipas de Recursos Humanos** precisam de formas consistentes de avaliar várias pessoas e manter os resultados documentados.
 
 ## 💡 A solução
 

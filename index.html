@@ -1,0 +1,4209 @@
+<!doctype html>
+<html lang="pt-PT" translate="yes">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saber Já — Simulados de preparação e avaliação</title>
+    <meta
+      name="description"
+      content="Plataforma acessível para criar, organizar, realizar e partilhar simulados de preparação com correção automática."
+    />
+    <meta property="og:title" content="Saber Já — Simulados de preparação e avaliação" />
+    <meta
+      property="og:description"
+      content="Plataforma acessível para criar, organizar, realizar e partilhar simulados de preparação com correção automática."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Code+Pro:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-canvas: #f6f4ee;
+        --bg-surface: #ffffff;
+        --bg-surface-alt: #ece8df;
+        --bg-subtle: #f1eee5;
+        --navy: #0f2a44;
+        --navy-hover: #183d61;
+        --navy-soft: #e6ecf3;
+        --text-primary: #0f2a44;
+        --text-secondary: #3c4a5b;
+        --border: #cfc8ba;
+        --border-strong: #6c7786;
+        --success: #137333;
+        --success-bg: #e6f4ea;
+        --success-border: #8bc49c;
+        --error: #ba1a1a;
+        --error-bg: #ffdad6;
+        --error-border: #e09992;
+        --warning: #7d4700;
+        --warning-bg: #fff4e0;
+        --warning-border: #d9aa62;
+        --focus-color: #0f2a44;
+        --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+        --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --radius: 8px;
+        --radius-lg: 12px;
+        --font-scale: 1;
+        --transition-speed: 150ms;
+      }
+
+      /* Font scale levels */
+      html[data-font-scale="1"] { --font-scale: 1; }
+      html[data-font-scale="1.15"] { --font-scale: 1.15; }
+      html[data-font-scale="1.3"] { --font-scale: 1.3; }
+      html[data-font-scale="1.5"] { --font-scale: 1.5; }
+
+      /* High contrast mode */
+      html.high-contrast {
+        --bg-canvas: #ffffff;
+        --bg-surface: #ffffff;
+        --bg-surface-alt: #f0f0f0;
+        --bg-subtle: #f5f5f5;
+        --navy: #001c3d;
+        --navy-hover: #000000;
+        --navy-soft: #dce7f5;
+        --text-primary: #000000;
+        --text-secondary: #111111;
+        --border: #000000;
+        --border-strong: #000000;
+        --success: #00571d;
+        --success-bg: #e3f7e8;
+        --success-border: #00571d;
+        --error: #9b0000;
+        --error-bg: #ffe5e5;
+        --error-border: #9b0000;
+        --warning: #663800;
+        --warning-bg: #fff3d1;
+        --warning-border: #663800;
+        --focus-color: #000000;
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        :root {
+          --transition-speed: 0ms;
+        }
+      }
+      html.reduce-motion {
+        --transition-speed: 0ms;
+      }
+      html.reduce-motion *,
+      html.reduce-motion *::before,
+      html.reduce-motion *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: calc(16px * var(--font-scale));
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      h1, h2, h3, h4 {
+        font-family: var(--font-serif);
+        color: var(--text-primary);
+        line-height: 1.25;
+        margin: 0 0 0.5rem 0;
+        text-wrap: balance;
+      }
+
+      h1 { font-size: clamp(1.65rem, 2.8vw, 2.25rem); font-weight: 700; }
+      h2 { font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 700; }
+      h3 { font-size: 1.15rem; font-weight: 600; }
+
+      p { margin: 0 0 0.85rem 0; }
+
+      a {
+        color: var(--navy);
+        text-underline-offset: 3px;
+      }
+
+      /* Focus visibility */
+      :focus-visible {
+        outline: 3px solid var(--focus-color);
+        outline-offset: 2px;
+      }
+
+      html.keyboard-focus-always :focus {
+        outline: 3px solid var(--focus-color);
+        outline-offset: 2px;
+      }
+
+      html.high-contrast :focus-visible,
+      html.high-contrast.keyboard-focus-always :focus {
+        outline: 4px solid #000000;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 6px #ffdf00;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 8px;
+        z-index: 1000;
+        background: var(--navy);
+        color: #ffffff;
+        padding: 12px 18px;
+        border-radius: var(--radius);
+        font-weight: 700;
+        text-decoration: none;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .skip-link:focus {
+        left: 16px;
+        outline: 3px solid #ffffff;
+        box-shadow: 0 0 0 6px var(--navy);
+      }
+
+      /* Header */
+      .site-header {
+        background-color: var(--navy);
+        color: #ffffff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      html.high-contrast .site-header {
+        background-color: #000000;
+        border-bottom: 2px solid #ffffff;
+      }
+
+      .header-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand-link {
+        font-family: var(--font-serif);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #ffffff;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 4px 6px;
+        border-radius: var(--radius);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .brand-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+      .brand-link:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        background: transparent;
+        color: #f3f6fa;
+        border: 1px solid transparent;
+        font-family: var(--font-sans);
+        font-size: 0.98rem;
+        font-weight: 600;
+        min-height: 48px;
+        padding: 8px 14px;
+        border-radius: var(--radius);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition: background-color var(--transition-speed) ease;
+      }
+      .nav-btn:hover {
+        background-color: rgba(255, 255, 255, 0.14);
+      }
+      .nav-btn[aria-current="page"] {
+        background-color: #ffffff;
+        color: var(--navy);
+        font-weight: 700;
+      }
+      .nav-btn:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .header-a11y-btn {
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
+        font-weight: 600;
+        min-height: 48px;
+        padding: 8px 14px;
+        border-radius: var(--radius);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        transition: background-color var(--transition-speed) ease;
+      }
+      .header-a11y-btn:hover {
+        background-color: rgba(255, 255, 255, 0.24);
+      }
+      .header-a11y-btn[aria-current="page"] {
+        background-color: #ffffff;
+        color: var(--navy);
+        border-color: #ffffff;
+      }
+      .header-a11y-btn:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      .lang-select {
+        min-height: 48px;
+        padding: 8px 10px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .lang-select option {
+        color: #0f2a44;
+        background-color: #ffffff;
+      }
+      .lang-select:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      /* Main layout */
+      .app-main {
+        flex: 1;
+        width: 100%;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 28px 20px 48px;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+
+      .page-subtitle {
+        color: var(--text-secondary);
+        font-size: 1.05rem;
+        max-width: 68ch;
+        margin: 0;
+      }
+
+      /* Cards & containers */
+      .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+      }
+      html.high-contrast .card {
+        border: 2px solid var(--border);
+      }
+
+      .card-subtle {
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+      }
+
+      .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+      .stack-md { display: flex; flex-direction: column; gap: 16px; }
+      .stack-lg { display: flex; flex-direction: column; gap: 24px; }
+
+      .row-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .grid-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .metric-box {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+      }
+      html.high-contrast .metric-box {
+        border: 2px solid var(--border);
+      }
+
+      .metric-label {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+      }
+
+      .metric-value {
+        font-family: var(--font-serif);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+
+      .quiz-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 18px;
+      }
+
+      .quiz-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      html.high-contrast .quiz-card {
+        border: 2px solid var(--border);
+      }
+
+      .quiz-meta {
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .status-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 700;
+      }
+      .status-inline--ok { color: var(--success); }
+      .status-inline--warn { color: var(--warning); }
+      .status-inline--err { color: var(--error); }
+
+      /* Buttons (min-height 48px) */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 10px 18px;
+        border-radius: var(--radius);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+        border: 1px solid transparent;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background-color: var(--navy);
+        color: #ffffff;
+        border-color: var(--navy);
+      }
+      .btn-primary:hover:not(:disabled) {
+        background-color: var(--navy-hover);
+      }
+
+      .btn-secondary {
+        background-color: var(--bg-surface);
+        color: var(--navy);
+        border-color: var(--border-strong);
+      }
+      .btn-secondary:hover:not(:disabled) {
+        background-color: var(--bg-surface-alt);
+      }
+
+      .btn-danger {
+        background-color: var(--error-bg);
+        color: var(--error);
+        border-color: var(--error-border);
+      }
+      .btn-danger:hover:not(:disabled) {
+        background-color: #f8c6c0;
+      }
+
+      .btn-sm {
+        min-height: 48px;
+        padding: 8px 14px;
+        font-size: 0.94rem;
+      }
+
+      /* Form controls */
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .field-label {
+        font-weight: 700;
+        font-size: 0.98rem;
+        color: var(--text-primary);
+      }
+
+      .field-hint {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .field-error {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--error);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .input, .textarea, .select {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 14px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.4;
+      }
+      html.high-contrast .input,
+      html.high-contrast .textarea,
+      html.high-contrast .select {
+        border: 2px solid #000000;
+      }
+
+      .textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+
+      .input[aria-invalid="true"],
+      .textarea[aria-invalid="true"],
+      .select[aria-invalid="true"] {
+        border-color: var(--error);
+        border-width: 2px;
+      }
+
+      .input-mono {
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+      }
+
+      .password-wrap {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+      }
+      .password-wrap .input {
+        flex: 1;
+      }
+
+      /* Alerts */
+      .alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background-color: var(--bg-surface);
+        margin-bottom: 18px;
+      }
+      html.high-contrast .alert {
+        border-width: 2px;
+      }
+      .alert-icon {
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .alert-info {
+        background-color: var(--navy-soft);
+        border-color: #9cb2c9;
+        color: var(--text-primary);
+      }
+      .alert-success {
+        background-color: var(--success-bg);
+        border-color: var(--success-border);
+        color: var(--success);
+      }
+      .alert-warning {
+        background-color: var(--warning-bg);
+        border-color: var(--warning-border);
+        color: var(--warning);
+      }
+      .alert-error {
+        background-color: var(--error-bg);
+        border-color: var(--error-border);
+        color: var(--error);
+      }
+      .alert-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .alert-title {
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+
+      /* Filter bar */
+      .filter-bar {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      /* Question editor */
+      .question-editor-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+      }
+      html.high-contrast .question-editor-card {
+        border: 2px solid var(--border);
+      }
+
+      .option-edit-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background-color: var(--bg-canvas);
+      }
+      .option-edit-row.is-correct {
+        background-color: var(--success-bg);
+        border-color: var(--success);
+        border-width: 2px;
+      }
+
+      .correct-radio-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 4px 8px;
+        cursor: pointer;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .correct-radio-label input[type="radio"] {
+        width: 22px;
+        height: 22px;
+        accent-color: var(--success);
+        cursor: pointer;
+      }
+
+      /* Quiz runner */
+      .progress-track {
+        width: 100%;
+        height: 12px;
+        background-color: var(--bg-surface-alt);
+        border-radius: 999px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .progress-fill {
+        height: 100%;
+        background-color: var(--navy);
+        transition: width var(--transition-speed) ease;
+      }
+
+      .runner-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .option-choice {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        min-height: 54px;
+        padding: 12px 16px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        cursor: pointer;
+        text-align: left;
+        transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+      }
+      .option-choice:hover {
+        background-color: var(--bg-subtle);
+      }
+      .option-choice.is-selected {
+        background-color: var(--navy-soft);
+        border-color: var(--navy);
+        border-width: 2px;
+      }
+      html.high-contrast .option-choice.is-selected {
+        background-color: #dce7f5;
+        border: 3px solid #000000;
+      }
+      .option-choice input[type="radio"] {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        accent-color: var(--navy);
+        cursor: pointer;
+      }
+      .option-key {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.92rem;
+        min-width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--bg-surface);
+        flex-shrink: 0;
+      }
+
+      .q-map-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+        gap: 8px;
+      }
+      .q-map-btn {
+        min-height: 48px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .q-map-btn.is-answered {
+        background-color: var(--success-bg);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .q-map-btn.is-current {
+        background-color: var(--navy);
+        border-color: var(--navy);
+        color: #ffffff;
+      }
+
+      .timer-box {
+        font-family: var(--font-mono);
+        font-size: 1.15rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        padding: 10px 14px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-surface);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .timer-box.is-urgent {
+        background-color: var(--warning-bg);
+        border-color: var(--warning);
+        color: var(--warning);
+        border-width: 2px;
+      }
+
+      /* Share screen */
+      .share-grid {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .qr-frame {
+        background-color: #ffffff;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+      }
+      .qr-frame svg {
+        width: 220px;
+        height: 220px;
+        display: block;
+      }
+
+      /* Accessibility switches */
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .toggle-row:last-child {
+        border-bottom: none;
+      }
+
+      .switch-btn {
+        min-width: 112px;
+        min-height: 48px;
+        padding: 8px 16px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .switch-btn[aria-checked="true"] {
+        background-color: var(--navy);
+        border-color: var(--navy);
+        color: #ffffff;
+      }
+
+      .scale-group {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .scale-btn {
+        min-height: 48px;
+        padding: 8px 14px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .scale-btn[aria-pressed="true"] {
+        background-color: var(--navy);
+        border-color: var(--navy);
+        color: #ffffff;
+      }
+
+      .kbd {
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        padding: 3px 7px;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        background-color: var(--bg-subtle);
+      }
+
+      /* Modal dialog */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 42, 68, 0.62);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 900;
+      }
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+      .modal-card {
+        background-color: var(--bg-surface);
+        border: 2px solid var(--navy);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        max-width: 520px;
+        width: 100%;
+      }
+
+      /* Review cards */
+      .review-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+      }
+      .review-card.is-correct {
+        border-color: var(--success-border);
+      }
+      .review-card.is-incorrect {
+        border-color: var(--error-border);
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--bg-surface);
+        border-top: 1px solid var(--border);
+        padding: 28px 20px;
+        margin-top: auto;
+      }
+      .footer-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        font-size: 0.94rem;
+        color: var(--text-secondary);
+      }
+      .footer-list {
+        margin: 8px 0 0 0;
+        padding-left: 18px;
+      }
+      .footer-list li {
+        margin-bottom: 4px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .runner-layout,
+        .share-grid {
+          grid-template-columns: 1fr;
+        }
+        .filter-bar {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .header-inner {
+          padding: 10px 14px;
+          gap: 10px;
+        }
+        .main-nav {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .nav-btn {
+          padding: 8px 10px;
+          font-size: 0.92rem;
+        }
+        .app-main {
+          padding: 20px 14px 36px;
+        }
+      }
+
+      /* Print / Save as PDF */
+      @media print {
+        body {
+          background-color: #ffffff !important;
+          color: #000000 !important;
+          font-size: 11pt;
+        }
+        .site-header,
+        .site-footer,
+        .no-print,
+        .skip-link,
+        .modal-backdrop {
+          display: none !important;
+        }
+        .app-main {
+          max-width: 100% !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        .card,
+        .review-card,
+        .metric-box {
+          border: 1px solid #444444 !important;
+          break-inside: avoid;
+          page-break-inside: avoid;
+          background-color: #ffffff !important;
+          color: #000000 !important;
+        }
+        .alert {
+          border: 1px solid #444444 !important;
+          background-color: #ffffff !important;
+          color: #000000 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link" id="skip-link">Saltar para o conteúdo principal</a>
+
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="sr-alert" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <a href="#inicio" class="brand-link" id="brand-link">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="m9 9.5 2 2 4-4" />
+          </svg>
+          <span>Saber Já</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal" id="main-nav"></nav>
+
+        <div class="header-actions" id="header-actions"></div>
+      </div>
+    </header>
+
+    <main id="main-content" class="app-main" tabindex="-1"></main>
+
+    <footer class="site-footer" role="contentinfo" id="site-footer"></footer>
+
+    <div id="modal-root" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card" id="modal-card"></div>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        /* =========================================================================
+           1. CONSTANTS & STORAGE KEYS
+           ========================================================================= */
+        const STORAGE_KEYS = {
+          users: "saberja_users",
+          session: "saberja_session",
+          quizzes: "saberja_quizzes",
+          questions: "saberja_questions",
+          attempts: "saberja_attempts",
+          preferences: "saberja_preferences"
+        };
+
+        const DEFAULT_PREFS = {
+          fontScale: "1",
+          highContrast: false,
+          screenReaderOpt: false,
+          reduceMotion: false,
+          keyboardHints: false,
+          language: "pt-PT"
+        };
+
+        /* =========================================================================
+           2. TRANSLATION DICTIONARY (PT-PT default, EN, ES)
+           ========================================================================= */
+        const I18N = {
+          "pt-PT": {
+            skipLink: "Saltar para o conteúdo principal",
+            navLabel: "Navegação principal",
+            navHome: "Início",
+            navQuizzes: "Simulados",
+            navCreate: "Criar simulado",
+            navShare: "Partilhar",
+            navAccount: "Conta",
+            navA11y: "Acessibilidade",
+            langLabel: "Idioma da interface",
+            noLimit: "Sem limite",
+            minutesShort: "min",
+            questionWord: "pergunta",
+            questionsWord: "perguntas",
+            statusReady: "Pronto",
+            statusDraft: "Rascunho (sem perguntas)",
+            btnStart: "Começar",
+            btnEdit: "Editar",
+            btnShare: "Partilhar",
+            btnDelete: "Apagar",
+            btnCancel: "Cancelar",
+            btnConfirm: "Confirmar",
+            btnSaveQuiz: "Guardar simulado",
+            btnAddQuestion: "Adicionar pergunta",
+            btnBackToQuizzes: "Voltar aos simulados",
+            btnViewQuizzes: "Ver simulados",
+            btnCreateQuiz: "Criar simulado",
+            btnLoadDemo: "Carregar simulados de demonstração",
+            // Auth
+            authTitle: "Entrar ou criar conta",
+            authSubtitle: "Aceda com um perfil local para identificar as suas tentativas neste navegador.",
+            authDemoBannerTitle: "Autenticação de demonstração local",
+            authDemoBannerBody: "Não existe nenhum servidor externo ligado. As contas ficam guardadas apenas no localStorage deste navegador e não oferecem segurança para produção nem sincronização entre dispositivos.",
+            authEmail: "E-mail",
+            authPassword: "Palavra-passe",
+            authShowPw: "Mostrar",
+            authHidePw: "Ocultar",
+            authSignIn: "Entrar",
+            authSignUp: "Criar conta",
+            authSignedInAs: "Sessão local iniciada como",
+            authSignOut: "Terminar sessão",
+            authErrEmptyEmail: "Indique um endereço de e-mail para continuar.",
+            authErrInvalidEmail: "O formato do e-mail não é válido. Exemplo: nome@dominio.pt.",
+            authErrEmptyPw: "Introduza a palavra-passe.",
+            authErrShortPw: "A palavra-passe deve ter pelo menos 6 caracteres.",
+            authErrInvalidCreds: "E-mail ou palavra-passe incorretos nesta demonstração local. Verifique os dados ou crie uma conta nova.",
+            authErrExists: "Já existe uma conta local com este e-mail. Utilize o botão «Entrar».",
+            authSuccessIn: "Sessão local iniciada com sucesso.",
+            authSuccessUp: "Conta local criada e sessão iniciada.",
+            // Home
+            homeGreetingAnon: "Bem-vindo ao Saber Já",
+            homeGreetingUser: "Olá,",
+            homeSubtitle: "Crie, organize, realize e partilhe simulados de preparação com correção automática.",
+            metricAvailable: "Simulados disponíveis",
+            metricCompleted: "Simulados realizados",
+            metricAverage: "Média de aproveitamento",
+            recentTitle: "Simulados recentes",
+            attemptsTitle: "Últimos resultados",
+            homeEmptyTitle: "Ainda não existem simulados guardados",
+            homeEmptyBody: "Comece por criar o seu primeiro simulado de raiz, importe perguntas em CSV ou carregue dois simulados de demonstração para experimentar de imediato.",
+            // Quizzes list
+            quizzesTitle: "Simulados",
+            quizzesSubtitle: "Organize os seus simulados, filtre por tema ou estado e comece a praticar.",
+            searchLabel: "Pesquisar por título",
+            searchPlaceholder: "Escreva parte do título...",
+            filterTopic: "Filtrar por tema",
+            filterStatus: "Filtrar por estado",
+            allTopics: "Todos os temas",
+            allStatuses: "Todos os estados",
+            clearFilters: "Limpar filtros",
+            quizzesEmptyTitle: "Lista sem simulados",
+            quizzesEmptyBody: "Não existem simulados guardados neste navegador. Crie um simulado novo para começar.",
+            quizzesNoMatchTitle: "Nenhum simulado corresponde aos filtros",
+            quizzesNoMatchBody: "Altere o texto de pesquisa ou limpe os filtros para ver todos os simulados.",
+            deleteModalTitle: "Confirmar eliminação",
+            deleteModalBody: "Tem a certeza de que pretende apagar o simulado «{title}»? Esta ação remove também todas as perguntas associadas neste navegador.",
+            // Editor
+            createTitle: "Criar simulado",
+            editTitle: "Editar simulado",
+            createSubtitle: "Defina os detalhes do simulado, adicione perguntas e assinale de forma inequívoca a resposta correta.",
+            fieldTitle: "Título do simulado",
+            fieldDesc: "Descrição",
+            fieldTopic: "Tema",
+            fieldDuration: "Duração (em minutos)",
+            fieldDurationHint: "Defina 0 minutos para «Sem limite» de tempo.",
+            importTitle: "Importar perguntas (CSV ou XLSX)",
+            importDoc: "Cabeçalhos CSV obrigatórios: enunciado,tipo,opcoes,correta,explicacao. Separe opções por «|» (ex.: Opção A|Opção B|Opção C). Para escolha múltipla, indique o número da opção correta (1, 2, ...) ou o texto exato. Para verdadeiro/falso, use tipo verdadeiro_falso e correta Verdadeiro ou Falso.",
+            importXlsxNote: "Nota sobre .xlsx: o formato CSV funciona 100% offline. Ficheiros .xlsx requerem o carregamento da biblioteca externa SheetJS (cdn.sheetjs.com) quando há ligação à internet.",
+            btnDownloadTemplate: "Descarregar modelo CSV",
+            btnExportCsv: "Exportar perguntas CSV",
+            importInputLabel: "Selecionar ficheiro .csv ou .xlsx",
+            csvInvalidTitle: "CSV inválido",
+            csvSuccessMsg: "{count} perguntas importadas para este simulado. Reveja e guarde para confirmar.",
+            questionsHeading: "Perguntas do simulado",
+            qTypeLabel: "Tipo de pergunta",
+            qTypeMc: "Escolha múltipla",
+            qTypeTf: "Verdadeiro / Falso",
+            qPromptLabel: "Enunciado da pergunta",
+            qOptionsLabel: "Opções de resposta (selecione a opção correta)",
+            qCorrectMarked: "Resposta correta definida",
+            qSetCorrect: "Definir como correta",
+            qAddOption: "Adicionar opção",
+            qRemoveOption: "Remover opção",
+            qExplanationLabel: "Explicação opcional (mostrada na revisão)",
+            qMoveUp: "Subir pergunta",
+            qMoveDown: "Descer pergunta",
+            qRemove: "Remover pergunta",
+            trueLabel: "Verdadeiro",
+            falseLabel: "Falso",
+            errRequiredTitle: "Campo obrigatório em falta: o título do simulado é obrigatório.",
+            errNoQuestions: "O simulado precisa de pelo menos uma pergunta válida antes de ser guardado.",
+            errQuestionInvalid: "Verifique a pergunta {n}: o enunciado, todas as opções e a resposta correta são obrigatórios.",
+            savedMsg: "Simulado guardado com sucesso neste navegador.",
+            // Runner
+            runnerEmptyTitle: "Simulado sem perguntas",
+            runnerEmptyBody: "Este simulado ainda não tem perguntas configuradas. Adicione perguntas antes de o realizar.",
+            runnerProgress: "Pergunta {current} de {total}",
+            runnerTimeLeft: "Tempo restante:",
+            runnerTimeAlmostUp: "Tempo quase esgotado: resta menos de 1 minuto. Reveja e submeta as suas respostas.",
+            runnerAnsweredState: "Resposta selecionada",
+            runnerUnansweredState: "Resposta ainda não selecionada",
+            runnerPrev: "Anterior",
+            runnerNext: "Seguinte",
+            runnerFinish: "Terminar simulado",
+            runnerMapTitle: "Mapa de perguntas",
+            runnerMapAnswered: "respondida",
+            runnerMapUnanswered: "por responder",
+            submitModalTitle: "Confirmar submissão do simulado",
+            submitModalAllDone: "Todas as {total} perguntas têm resposta selecionada. Pretende submeter para correção automática?",
+            submitModalMissing: "Existem {missing} perguntas por responder antes da submissão (perguntas: {list}). Pretende submeter mesmo assim?",
+            submitModalReturn: "Voltar às perguntas",
+            submitModalConfirm: "Confirmar submissão",
+            // Results
+            resultsTitle: "Resultados e revisão",
+            resultsCompletedBanner: "Resultado concluído",
+            resultsCompletedDesc: "A correção automática foi concluída. Consulte a pontuação e a revisão pergunta a pergunta abaixo.",
+            resultsTimeoutBanner: "Tempo esgotado",
+            resultsTimeoutDesc: "O tempo definido terminou e as respostas selecionadas até esse momento foram submetidas automaticamente.",
+            scoreLabel: "Pontuação",
+            percentLabel: "Percentagem",
+            correctCountLabel: "Respostas certas",
+            elapsedLabel: "Tempo utilizado",
+            reviewHeading: "Revisão pergunta a pergunta",
+            statusCorrect: "Correta",
+            statusIncorrect: "Incorreta",
+            statusUnanswered: "Sem resposta",
+            yourAnswerLabel: "A sua resposta:",
+            correctAnswerLabel: "Resposta correta:",
+            explanationLabel: "Explicação:",
+            noAnswerGiven: "Nenhuma resposta selecionada",
+            btnRetry: "Tentar novamente",
+            btnPrint: "Imprimir resultado",
+            // Share
+            shareTitle: "Partilhar simulado",
+            shareSubtitle: "Ligação exclusiva, código QR e abertura direta para este simulado.",
+            shareUnavailableTitle: "Ligação de partilha ainda indisponível",
+            shareUnavailableBody: "Nenhum simulado válido está selecionado para partilha. Aceda à lista de simulados e clique em «Partilhar» no simulado que pretende divulgar.",
+            shareHostingTitle: "Partilha local e requisito de alojamento",
+            shareHostingLocal: "Esta aplicação está a ser aberta localmente ou sem servidor remoto. A partilha pública entre pessoas e dispositivos diferentes requer alojamento numa URL pública. O endereço abaixo é uma ligação de demonstração local neste navegador.",
+            shareHostingHosted: "Nota sobre armazenamento local: os simulados criados ficam guardados apenas no localStorage deste navegador. Para que outras pessoas abram um simulado noutro dispositivo, a ligação inclui os dados codificados quando possível ou requer alojamento com base de dados.",
+            shareQrTitle: "Código QR",
+            shareQrAlt: "Código QR que codifica o endereço partilhável: {url}",
+            shareQrTextFallback: "Endereço alternativo em texto para leitura direta:",
+            shareUrlLabel: "Endereço completo (URL)",
+            btnCopyUrl: "Copiar URL",
+            btnCopyLink: "Copiar link",
+            btnOpenShared: "Abrir simulado",
+            linkCopiedMsg: "Link copiado para a área de transferência.",
+            linkCopyFallbackMsg: "Não foi possível copiar automaticamente. Selecione o campo URL e prima Ctrl+C.",
+            // Accessibility
+            a11yTitle: "Acessibilidade",
+            a11ySubtitle: "Ajuste o tamanho do texto, contraste, animações, leitura por ecrã e navegação por teclado.",
+            a11yFontLabel: "Texto maior",
+            a11yFontLevels: ["Normal (100%)", "Grande (115%)", "Muito grande (130%)", "Extra grande (150%)"],
+            a11yPreviewTitle: "Pré-visualização do texto",
+            a11yPreviewHeading: "Exemplo de título de pergunta",
+            a11yPreviewBody: "Este texto demonstra a legibilidade atual dos enunciados, opções de resposta e controlos de ação.",
+            a11yContrastLabel: "Alto contraste",
+            a11yContrastDesc: "Reforça o contraste de texto, limites de cartões, botões e anéis de foco.",
+            a11ySrLabel: "Otimizar para leitor de ecrã",
+            a11ySrDesc: "Anuncia mudanças de ecrã, estados das perguntas e confirmações através de regiões ativas ARIA.",
+            a11yMotionLabel: "Reduzir animações",
+            a11yMotionDesc: "Desativa transições visuais e movimentos suaves na interface.",
+            a11yKbdLabel: "Navegação por teclado",
+            a11yKbdDesc: "Mantém o anel de foco sempre visível e apresenta atalhos de teclado não intrusivos.",
+            a11yKbdTableTitle: "Atalhos de teclado disponíveis",
+            btnResetPrefs: "Repor definições",
+            prefsResetMsg: "As definições de acessibilidade foram repostas para os valores iniciais.",
+            onLabel: "Ligado",
+            offLabel: "Desligado",
+            // Footer & errors
+            footerLocalTitle: "O que funciona 100% localmente",
+            footerServerTitle: "Limitações e serviços externos",
+            unexpectedErrorTitle: "Erro inesperado",
+            unexpectedErrorBody: "Ocorreu um erro ao processar os dados locais. Tente novamente ou verifique se o armazenamento do navegador não está cheio."
+          },
+          "en": {
+            skipLink: "Skip to main content",
+            navLabel: "Main navigation",
+            navHome: "Home",
+            navQuizzes: "Quizzes",
+            navCreate: "Create quiz",
+            navShare: "Share",
+            navAccount: "Account",
+            navA11y: "Accessibility",
+            langLabel: "Interface language",
+            noLimit: "No limit",
+            minutesShort: "min",
+            questionWord: "question",
+            questionsWord: "questions",
+            statusReady: "Ready",
+            statusDraft: "Draft (no questions)",
+            btnStart: "Start",
+            btnEdit: "Edit",
+            btnShare: "Share",
+            btnDelete: "Delete",
+            btnCancel: "Cancel",
+            btnConfirm: "Confirm",
+            btnSaveQuiz: "Save quiz",
+            btnAddQuestion: "Add question",
+            btnBackToQuizzes: "Back to quizzes",
+            btnViewQuizzes: "View quizzes",
+            btnCreateQuiz: "Create quiz",
+            btnLoadDemo: "Load sample quizzes",
+            authTitle: "Sign in or create account",
+            authSubtitle: "Use a local profile to identify your quiz attempts in this browser.",
+            authDemoBannerTitle: "Local demonstration authentication",
+            authDemoBannerBody: "No external authentication service is connected. Accounts are stored only in localStorage on this browser and do not provide production security or cross-device sync.",
+            authEmail: "Email",
+            authPassword: "Password",
+            authShowPw: "Show",
+            authHidePw: "Hide",
+            authSignIn: "Sign in",
+            authSignUp: "Create account",
+            authSignedInAs: "Local session active as",
+            authSignOut: "Sign out",
+            authErrEmptyEmail: "Please enter an email address.",
+            authErrInvalidEmail: "Invalid email format. Example: name@domain.com.",
+            authErrEmptyPw: "Please enter your password.",
+            authErrShortPw: "Password must be at least 6 characters long.",
+            authErrInvalidCreds: "Incorrect email or password in local demonstration storage.",
+            authErrExists: "A local account already exists with this email. Use Sign in.",
+            authSuccessIn: "Local session started.",
+            authSuccessUp: "Local account created and signed in.",
+            homeGreetingAnon: "Welcome to Saber Já",
+            homeGreetingUser: "Hello,",
+            homeSubtitle: "Create, organize, take, and share preparation quizzes with automatic grading.",
+            metricAvailable: "Available quizzes",
+            metricCompleted: "Completed attempts",
+            metricAverage: "Average score",
+            recentTitle: "Recent quizzes",
+            attemptsTitle: "Recent results",
+            homeEmptyTitle: "No quizzes saved yet",
+            homeEmptyBody: "Create your first quiz from scratch, import CSV questions, or load two sample quizzes to test immediately.",
+            quizzesTitle: "Quizzes",
+            quizzesSubtitle: "Organize your quizzes, filter by topic or status, and start practicing.",
+            searchLabel: "Search by title",
+            searchPlaceholder: "Type part of the title...",
+            filterTopic: "Filter by topic",
+            filterStatus: "Filter by status",
+            allTopics: "All topics",
+            allStatuses: "All statuses",
+            clearFilters: "Clear filters",
+            quizzesEmptyTitle: "No quizzes in list",
+            quizzesEmptyBody: "There are no saved quizzes in this browser yet. Create a new quiz to begin.",
+            quizzesNoMatchTitle: "No quizzes match your filters",
+            quizzesNoMatchBody: "Adjust your search or clear filters to see all quizzes.",
+            deleteModalTitle: "Confirm deletion",
+            deleteModalBody: "Are you sure you want to delete «{title}»? This also removes its questions from this browser.",
+            createTitle: "Create quiz",
+            editTitle: "Edit quiz",
+            createSubtitle: "Set quiz details, add questions, and clearly mark the correct answer.",
+            fieldTitle: "Quiz title",
+            fieldDesc: "Description",
+            fieldTopic: "Topic",
+            fieldDuration: "Duration (in minutes)",
+            fieldDurationHint: "Set 0 minutes for «No limit».",
+            importTitle: "Import questions (CSV or XLSX)",
+            importDoc: "Required CSV headers: enunciado,tipo,opcoes,correta,explicacao. Separate options with «|». For multiple choice, use 1-based index or exact option text. For true/false, use verdadeiro_falso and Verdadeiro or Falso.",
+            importXlsxNote: "Note on .xlsx: CSV works 100% offline. .xlsx files require loading the external SheetJS library (cdn.sheetjs.com) when online.",
+            btnDownloadTemplate: "Download CSV template",
+            btnExportCsv: "Export questions CSV",
+            importInputLabel: "Select .csv or .xlsx file",
+            csvInvalidTitle: "Invalid CSV",
+            csvSuccessMsg: "{count} questions imported. Review and save to confirm.",
+            questionsHeading: "Quiz questions",
+            qTypeLabel: "Question type",
+            qTypeMc: "Multiple choice",
+            qTypeTf: "True / False",
+            qPromptLabel: "Question prompt",
+            qOptionsLabel: "Answer options (select the correct answer)",
+            qCorrectMarked: "Marked as correct answer",
+            qSetCorrect: "Mark as correct",
+            qAddOption: "Add option",
+            qRemoveOption: "Remove option",
+            qExplanationLabel: "Optional explanation (shown in review)",
+            qMoveUp: "Move up",
+            qMoveDown: "Move down",
+            qRemove: "Remove question",
+            trueLabel: "True",
+            falseLabel: "False",
+            errRequiredTitle: "Missing required field: quiz title is required.",
+            errNoQuestions: "A quiz needs at least one valid question before saving.",
+            errQuestionInvalid: "Check question {n}: prompt, all options, and correct answer are required.",
+            savedMsg: "Quiz saved in this browser.",
+            runnerEmptyTitle: "Quiz has no questions",
+            runnerEmptyBody: "This quiz has no questions yet. Add questions before starting.",
+            runnerProgress: "Question {current} of {total}",
+            runnerTimeLeft: "Time remaining:",
+            runnerTimeAlmostUp: "Time almost up: less than 1 minute remaining. Review and submit your answers.",
+            runnerAnsweredState: "Answer selected",
+            runnerUnansweredState: "No answer selected yet",
+            runnerPrev: "Previous",
+            runnerNext: "Next",
+            runnerFinish: "Finish quiz",
+            runnerMapTitle: "Question map",
+            runnerMapAnswered: "answered",
+            runnerMapUnanswered: "unanswered",
+            submitModalTitle: "Confirm submission",
+            submitModalAllDone: "All {total} questions are answered. Submit for automatic grading?",
+            submitModalMissing: "You have {missing} unanswered questions ({list}). Submit anyway?",
+            submitModalReturn: "Return to questions",
+            submitModalConfirm: "Confirm submission",
+            resultsTitle: "Results and review",
+            resultsCompletedBanner: "Results completed",
+            resultsCompletedDesc: "Automatic grading is complete. Review your score and question feedback below.",
+            resultsTimeoutBanner: "Time expired",
+            resultsTimeoutDesc: "The time limit expired and your selected answers were submitted automatically.",
+            scoreLabel: "Score",
+            percentLabel: "Percentage",
+            correctCountLabel: "Correct answers",
+            elapsedLabel: "Time spent",
+            reviewHeading: "Question-by-question review",
+            statusCorrect: "Correct",
+            statusIncorrect: "Incorrect",
+            statusUnanswered: "Unanswered",
+            yourAnswerLabel: "Your answer:",
+            correctAnswerLabel: "Correct answer:",
+            explanationLabel: "Explanation:",
+            noAnswerGiven: "No answer selected",
+            btnRetry: "Try again",
+            btnPrint: "Print result",
+            shareTitle: "Share quiz",
+            shareSubtitle: "Dedicated link, QR code, and direct access for this specific quiz.",
+            shareUnavailableTitle: "Share link unavailable",
+            shareUnavailableBody: "No valid quiz is selected for sharing. Go to Quizzes and choose «Share» on the specific quiz you want to distribute.",
+            shareHostingTitle: "Local sharing and hosting notice",
+            shareHostingLocal: "This app is running locally without a remote server. Public sharing across devices requires web hosting. The URL below is a local demonstration link.",
+            shareHostingHosted: "Local storage note: quizzes are stored only in this browser's localStorage. Public cross-device sharing requires server storage or portable URL import.",
+            shareQrTitle: "QR code",
+            shareQrAlt: "QR code encoding the shareable URL: {url}",
+            shareQrTextFallback: "Text alternative URL:",
+            shareUrlLabel: "Full URL",
+            btnCopyUrl: "Copy URL",
+            btnCopyLink: "Copy link",
+            btnOpenShared: "Open quiz",
+            linkCopiedMsg: "Link copied to clipboard.",
+            linkCopyFallbackMsg: "Could not copy automatically. Select the URL field and press Ctrl+C.",
+            a11yTitle: "Accessibility",
+            a11ySubtitle: "Adjust text size, contrast, animations, screen reader hints, and keyboard navigation.",
+            a11yFontLabel: "Larger text",
+            a11yFontLevels: ["Normal (100%)", "Large (115%)", "Very large (130%)", "Extra large (150%)"],
+            a11yPreviewTitle: "Text preview",
+            a11yPreviewHeading: "Sample question heading",
+            a11yPreviewBody: "This sample shows the current readability of prompts, answer options, and action controls.",
+            a11yContrastLabel: "High contrast",
+            a11yContrastDesc: "Strengthens contrast on text, card borders, buttons, and focus rings.",
+            a11ySrLabel: "Optimize for screen reader",
+            a11ySrDesc: "Announces view changes, question states, and confirmations via ARIA live regions.",
+            a11yMotionLabel: "Reduce animations",
+            a11yMotionDesc: "Disables smooth transitions and UI motion.",
+            a11yKbdLabel: "Keyboard navigation",
+            a11yKbdDesc: "Keeps focus outlines always visible and displays non-intrusive keyboard shortcuts.",
+            a11yKbdTableTitle: "Available keyboard shortcuts",
+            btnResetPrefs: "Reset settings",
+            prefsResetMsg: "Accessibility settings have been reset to defaults.",
+            onLabel: "On",
+            offLabel: "Off",
+            footerLocalTitle: "What works 100% locally",
+            footerServerTitle: "Limitations and external services",
+            unexpectedErrorTitle: "Unexpected error",
+            unexpectedErrorBody: "An error occurred while processing local data. Please try again or check browser storage space."
+          },
+          "es": {
+            skipLink: "Saltar al contenido principal",
+            navLabel: "Navegación principal",
+            navHome: "Inicio",
+            navQuizzes: "Simulados",
+            navCreate: "Crear simulado",
+            navShare: "Compartir",
+            navAccount: "Cuenta",
+            navA11y: "Accesibilidad",
+            langLabel: "Idioma de la interfaz",
+            noLimit: "Sin límite",
+            minutesShort: "min",
+            questionWord: "pregunta",
+            questionsWord: "preguntas",
+            statusReady: "Listo",
+            statusDraft: "Borrador (sin preguntas)",
+            btnStart: "Comenzar",
+            btnEdit: "Editar",
+            btnShare: "Compartir",
+            btnDelete: "Eliminar",
+            btnCancel: "Cancelar",
+            btnConfirm: "Confirmar",
+            btnSaveQuiz: "Guardar simulado",
+            btnAddQuestion: "Añadir pregunta",
+            btnBackToQuizzes: "Volver a simulados",
+            btnViewQuizzes: "Ver simulados",
+            btnCreateQuiz: "Crear simulado",
+            btnLoadDemo: "Cargar simulados de demostración",
+            authTitle: "Iniciar sesión o crear cuenta",
+            authSubtitle: "Acceda con un perfil local para identificar sus intentos en este navegador.",
+            authDemoBannerTitle: "Autenticación de demostración local",
+            authDemoBannerBody: "No hay ningún servidor externo conectado. Las cuentas se guardan solo en localStorage de este navegador y no ofrecen seguridad para producción.",
+            authEmail: "Correo electrónico",
+            authPassword: "Contraseña",
+            authShowPw: "Mostrar",
+            authHidePw: "Ocultar",
+            authSignIn: "Entrar",
+            authSignUp: "Crear cuenta",
+            authSignedInAs: "Sesión local iniciada como",
+            authSignOut: "Cerrar sesión",
+            authErrEmptyEmail: "Indique un correo electrónico para continuar.",
+            authErrInvalidEmail: "El formato del correo no es válido. Ejemplo: nombre@dominio.es.",
+            authErrEmptyPw: "Introduzca la contraseña.",
+            authErrShortPw: "La contraseña debe tener al menos 6 caracteres.",
+            authErrInvalidCreds: "Correo o contraseña incorrectos en esta demostración local.",
+            authErrExists: "Ya existe una cuenta local con este correo. Utilice «Entrar».",
+            authSuccessIn: "Sesión local iniciada con éxito.",
+            authSuccessUp: "Cuenta local creada e iniciada.",
+            homeGreetingAnon: "Bienvenido a Saber Já",
+            homeGreetingUser: "Hola,",
+            homeSubtitle: "Cree, organice, realice y comparta simulados de preparación con corrección automática.",
+            metricAvailable: "Simulados disponibles",
+            metricCompleted: "Simulados realizados",
+            metricAverage: "Promedio de aciertos",
+            recentTitle: "Simulados recientes",
+            attemptsTitle: "Últimos resultados",
+            homeEmptyTitle: "Aún no hay simulados guardados",
+            homeEmptyBody: "Cree su primer simulado desde cero, importe preguntas en CSV o cargue dos simulados de demostración.",
+            quizzesTitle: "Simulados",
+            quizzesSubtitle: "Organice sus simulados, filtre por tema o estado y comience a practicar.",
+            searchLabel: "Buscar por título",
+            searchPlaceholder: "Escriba parte del título...",
+            filterTopic: "Filtrar por tema",
+            filterStatus: "Filtrar por estado",
+            allTopics: "Todos los temas",
+            allStatuses: "Todos los estados",
+            clearFilters: "Limpiar filtros",
+            quizzesEmptyTitle: "Lista sin simulados",
+            quizzesEmptyBody: "No hay simulados guardados en este navegador. Cree uno nuevo para empezar.",
+            quizzesNoMatchTitle: "Ningún simulado coincide con los filtros",
+            quizzesNoMatchBody: "Modifique la búsqueda o limpie los filtros para ver todos.",
+            deleteModalTitle: "Confirmar eliminación",
+            deleteModalBody: "¿Seguro que desea eliminar el simulado «{title}»? Se eliminarán también sus preguntas locales.",
+            createTitle: "Crear simulado",
+            editTitle: "Editar simulado",
+            createSubtitle: "Defina los datos del simulado, añada preguntas y marque claramente la respuesta correcta.",
+            fieldTitle: "Título del simulado",
+            fieldDesc: "Descripción",
+            fieldTopic: "Tema",
+            fieldDuration: "Duración (en minutos)",
+            fieldDurationHint: "Defina 0 minutos para «Sin límite».",
+            importTitle: "Importar preguntas (CSV o XLSX)",
+            importDoc: "Cabeceras CSV obligatorias: enunciado,tipo,opcoes,correta,explicacao. Separe opciones con «|».",
+            importXlsxNote: "Nota sobre .xlsx: CSV funciona 100% sin conexión. .xlsx requiere cargar SheetJS (cdn.sheetjs.com) con conexión.",
+            btnDownloadTemplate: "Descargar plantilla CSV",
+            btnExportCsv: "Exportar preguntas CSV",
+            importInputLabel: "Seleccionar archivo .csv o .xlsx",
+            csvInvalidTitle: "CSV inválido",
+            csvSuccessMsg: "{count} preguntas importadas. Revise y guarde para confirmar.",
+            questionsHeading: "Preguntas del simulado",
+            qTypeLabel: "Tipo de pregunta",
+            qTypeMc: "Opción múltiple",
+            qTypeTf: "Verdadero / Falso",
+            qPromptLabel: "Enunciado de la pregunta",
+            qOptionsLabel: "Opciones de respuesta (seleccione la correcta)",
+            qCorrectMarked: "Respuesta correcta definida",
+            qSetCorrect: "Definir como correcta",
+            qAddOption: "Añadir opción",
+            qRemoveOption: "Quitar opción",
+            qExplanationLabel: "Explicación opcional (mostrada en revisión)",
+            qMoveUp: "Subir pregunta",
+            qMoveDown: "Bajar pregunta",
+            qRemove: "Quitar pregunta",
+            trueLabel: "Verdadero",
+            falseLabel: "Falso",
+            errRequiredTitle: "Campo obligatorio: el título del simulado es obligatorio.",
+            errNoQuestions: "El simulado necesita al menos una pregunta válida antes de guardarse.",
+            errQuestionInvalid: "Revise la pregunta {n}: el enunciado, opciones y respuesta correcta son obligatorios.",
+            savedMsg: "Simulado guardado en este navegador.",
+            runnerEmptyTitle: "Simulado sin preguntas",
+            runnerEmptyBody: "Este simulado aún no tiene preguntas. Añada preguntas antes de realizarlo.",
+            runnerProgress: "Pregunta {current} de {total}",
+            runnerTimeLeft: "Tiempo restante:",
+            runnerTimeAlmostUp: "Tiempo casi agotado: queda menos de 1 minuto. Revise y envíe sus respuestas.",
+            runnerAnsweredState: "Respuesta seleccionada",
+            runnerUnansweredState: "Respuesta aún no seleccionada",
+            runnerPrev: "Anterior",
+            runnerNext: "Siguiente",
+            runnerFinish: "Finalizar simulado",
+            runnerMapTitle: "Mapa de preguntas",
+            runnerMapAnswered: "respondida",
+            runnerMapUnanswered: "sin responder",
+            submitModalTitle: "Confirmar envío",
+            submitModalAllDone: "Todas las {total} preguntas están respondidas. ¿Desea enviarlas para corrección automática?",
+            submitModalMissing: "Hay {missing} preguntas sin responder antes del envío ({list}). ¿Desea enviar igualmente?",
+            submitModalReturn: "Volver a las preguntas",
+            submitModalConfirm: "Confirmar envío",
+            resultsTitle: "Resultados y revisión",
+            resultsCompletedBanner: "Resultado completado",
+            resultsCompletedDesc: "La corrección automática ha finalizado. Revise su puntuación abajo.",
+            resultsTimeoutBanner: "Tiempo agotado",
+            resultsTimeoutDesc: "El tiempo finalizó y sus respuestas seleccionadas se enviaron automáticamente.",
+            scoreLabel: "Puntuación",
+            percentLabel: "Porcentaje",
+            correctCountLabel: "Respuestas correctas",
+            elapsedLabel: "Tiempo utilizado",
+            reviewHeading: "Revisión pregunta por pregunta",
+            statusCorrect: "Correcta",
+            statusIncorrect: "Incorrecta",
+            statusUnanswered: "Sin respuesta",
+            yourAnswerLabel: "Su respuesta:",
+            correctAnswerLabel: "Respuesta correcta:",
+            explanationLabel: "Explicación:",
+            noAnswerGiven: "Ninguna respuesta seleccionada",
+            btnRetry: "Intentar de nuevo",
+            btnPrint: "Imprimir resultado",
+            shareTitle: "Compartir simulado",
+            shareSubtitle: "Enlace exclusivo, código QR y acceso directo para este simulado.",
+            shareUnavailableTitle: "Enlace de compartición aún no disponible",
+            shareUnavailableBody: "No hay ningún simulado válido seleccionado para compartir. Vaya a Simulados y pulse «Compartir» en el simulado deseado.",
+            shareHostingTitle: "Aviso de uso local y alojamiento",
+            shareHostingLocal: "Esta aplicación se ejecuta localmente sin servidor remoto. Compartir públicamente requiere alojamiento web. La dirección inferior es una demostración local.",
+            shareHostingHosted: "Nota sobre almacenamiento local: los simulados se guardan solo en este navegador.",
+            shareQrTitle: "Código QR",
+            shareQrAlt: "Código QR para la dirección: {url}",
+            shareQrTextFallback: "Dirección alternativa en texto:",
+            shareUrlLabel: "Dirección completa (URL)",
+            btnCopyUrl: "Copiar URL",
+            btnCopyLink: "Copiar enlace",
+            btnOpenShared: "Abrir simulado",
+            linkCopiedMsg: "Enlace copiado al portapapeles.",
+            linkCopyFallbackMsg: "No se pudo copiar automáticamente. Seleccione la URL y pulse Ctrl+C.",
+            a11yTitle: "Accesibilidad",
+            a11ySubtitle: "Ajuste el tamaño de texto, contraste, animaciones, lector de pantalla y teclado.",
+            a11yFontLabel: "Texto mayor",
+            a11yFontLevels: ["Normal (100%)", "Grande (115%)", "Muy grande (130%)", "Extra grande (150%)"],
+            a11yPreviewTitle: "Vista previa del texto",
+            a11yPreviewHeading: "Ejemplo de título de pregunta",
+            a11yPreviewBody: "Este texto muestra la legibilidad actual de enunciados y opciones.",
+            a11yContrastLabel: "Alto contraste",
+            a11yContrastDesc: "Refuerza el contraste en texto, bordes, botones y foco.",
+            a11ySrLabel: "Optimizar para lector de pantalla",
+            a11ySrDesc: "Anuncia cambios de pantalla y estados mediante regiones ARIA.",
+            a11yMotionLabel: "Reducir animaciones",
+            a11yMotionDesc: "Desactiva transiciones visuales suaves.",
+            a11yKbdLabel: "Navegación por teclado",
+            a11yKbdDesc: "Mantiene el foco siempre visible y muestra atajos de teclado.",
+            a11yKbdTableTitle: "Atajos de teclado disponibles",
+            btnResetPrefs: "Restablecer ajustes",
+            prefsResetMsg: "Los ajustes de accesibilidad se han restablecido.",
+            onLabel: "Activado",
+            offLabel: "Desactivado",
+            footerLocalTitle: "Qué funciona 100% localmente",
+            footerServerTitle: "Limitaciones y servicios externos",
+            unexpectedErrorTitle: "Error inesperado",
+            unexpectedErrorBody: "Ocurrió un error al procesar los datos locales."
+          }
+        };
+
+        /* =========================================================================
+           3. UTILITIES (Escape HTML, IDs, Formatters, Announcer)
+           ========================================================================= */
+        function escapeHtml(str) {
+          if (str === null || str === undefined) return "";
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function uid(prefix) {
+          return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+        }
+
+        function formatSeconds(sec) {
+          const s = Math.max(0, Math.floor(sec));
+          const mins = Math.floor(s / 60);
+          const rem = s % 60;
+          return String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+        }
+
+        function t(key, vars) {
+          const lang = state.preferences.language || "pt-PT";
+          const dict = I18N[lang] || I18N["pt-PT"];
+          let text = dict[key] !== undefined ? dict[key] : (I18N["pt-PT"][key] || key);
+          if (vars && typeof text === "string") {
+            Object.keys(vars).forEach((k) => {
+              text = text.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+            });
+          }
+          return text;
+        }
+
+        function announce(message, urgent) {
+          const el = document.getElementById(urgent ? "sr-alert" : "sr-announcer");
+          if (!el) return;
+          el.textContent = "";
+          window.setTimeout(() => {
+            el.textContent = message;
+          }, 30);
+        }
+
+        function iconSvg(name) {
+          const icons = {
+            check: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+            x: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+            warn: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+            info: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+            clock: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            a11y: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5h14"/><path d="M12 8.5v5.5"/><path d="m9 21 3-7 3 7"/></svg>',
+            share: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+            copy: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+            print: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
+          };
+          return icons[name] || "";
+        }
+
+        /* =========================================================================
+           4. STORAGE SERVICE (localStorage with safe error handling)
+           ========================================================================= */
+        const StorageService = {
+          read(key, fallback) {
+            try {
+              const raw = window.localStorage.getItem(key);
+              if (!raw) return fallback;
+              return JSON.parse(raw);
+            } catch (err) {
+              state.globalError = t("unexpectedErrorBody");
+              return fallback;
+            }
+          },
+          write(key, value) {
+            try {
+              window.localStorage.setItem(key, JSON.stringify(value));
+              return true;
+            } catch (err) {
+              state.globalError = t("unexpectedErrorBody");
+              return false;
+            }
+          }
+        };
+
+        /* =========================================================================
+           5. NATIVE PURE-JS QR CODE GENERATOR (ISO/IEC 18004, Byte mode, EC-L v1-12)
+           ========================================================================= */
+        const QRCodeGen = (() => {
+          const GF_EXP = new Uint8Array(512);
+          const GF_LOG = new Uint8Array(256);
+          (() => {
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+              GF_EXP[i] = x;
+              GF_LOG[x] = i;
+              x <<= 1;
+              if (x & 0x100) x ^= 0x11d;
+            }
+            for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+          })();
+
+          function gfMul(a, b) {
+            if (a === 0 || b === 0) return 0;
+            return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+          }
+
+          function rsGenerator(ecCount) {
+            let poly = [1];
+            for (let i = 0; i < ecCount; i++) {
+              const next = new Array(poly.length + 1).fill(0);
+              const factor = GF_EXP[i];
+              for (let j = 0; j < poly.length; j++) {
+                next[j] ^= poly[j];
+                next[j + 1] ^= gfMul(poly[j], factor);
+              }
+              poly = next;
+            }
+            return poly;
+          }
+
+          function rsEncode(data, ecCount) {
+            const gen = rsGenerator(ecCount);
+            const res = new Uint8Array(data.length + ecCount);
+            res.set(data);
+            for (let i = 0; i < data.length; i++) {
+              const coef = res[i];
+              if (coef !== 0) {
+                for (let j = 0; j < gen.length; j++) {
+                  res[i + j] ^= gfMul(gen[j], coef);
+                }
+              }
+            }
+            return res.slice(data.length);
+          }
+
+          // Version 1..12 EC-L specs: [totalDataCw, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data, alignPositions]
+          const SPECS = {
+            1:  [19,  7,  1, 19, 0, 0, []],
+            2:  [34,  10, 1, 34, 0, 0, [6, 18]],
+            3:  [55,  15, 1, 55, 0, 0, [6, 22]],
+            4:  [80,  20, 1, 80, 0, 0, [6, 26]],
+            5:  [108, 26, 1, 108, 0, 0, [6, 30]],
+            6:  [136, 18, 2, 68, 0, 0, [6, 34]],
+            7:  [156, 20, 2, 78, 0, 0, [6, 22, 38]],
+            8:  [194, 24, 2, 97, 0, 0, [6, 24, 42]],
+            9:  [232, 30, 2, 116, 0, 0, [6, 26, 46]],
+            10: [274, 18, 2, 68, 2, 69, [6, 28, 50]],
+            11: [324, 20, 4, 81, 0, 0, [6, 30, 54]],
+            12: [370, 24, 2, 92, 2, 93, [6, 32, 58]]
+          };
+
+          function encodeBytes(text) {
+            if (typeof TextEncoder !== "undefined") {
+              return new TextEncoder().encode(text);
+            }
+            const arr = [];
+            for (let i = 0; i < text.length; i++) {
+              arr.push(text.charCodeAt(i) & 0xff);
+            }
+            return new Uint8Array(arr);
+          }
+
+          function pickVersion(byteLen) {
+            for (let v = 1; v <= 12; v++) {
+              const ccBits = v <= 9 ? 8 : 16;
+              const capBits = SPECS[v][0] * 8;
+              const needed = 4 + ccBits + byteLen * 8;
+              if (needed <= capBits) return v;
+            }
+            return 0;
+          }
+
+          function buildCodewords(bytes, version) {
+            const spec = SPECS[version];
+            const totalDataCw = spec[0];
+            const bits = [];
+            const pushBits = (val, len) => {
+              for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+            };
+            // Mode: Byte (0100)
+            pushBits(0b0100, 4);
+            pushBits(bytes.length, version <= 9 ? 8 : 16);
+            for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+            const maxBits = totalDataCw * 8;
+            const term = Math.min(4, maxBits - bits.length);
+            for (let i = 0; i < term; i++) bits.push(0);
+            while (bits.length % 8 !== 0) bits.push(0);
+            const dataCw = [];
+            for (let i = 0; i < bits.length; i += 8) {
+              let b = 0;
+              for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+              dataCw.push(b);
+            }
+            const pad = [0xec, 0x11];
+            let p = 0;
+            while (dataCw.length < totalDataCw) {
+              dataCw.push(pad[p % 2]);
+              p++;
+            }
+
+            const ecPerBlock = spec[1];
+            const g1Count = spec[2], g1Len = spec[3];
+            const g2Count = spec[4], g2Len = spec[5];
+            const dataBlocks = [];
+            const ecBlocks = [];
+            let offset = 0;
+            for (let i = 0; i < g1Count; i++) {
+              const slice = dataCw.slice(offset, offset + g1Len);
+              offset += g1Len;
+              dataBlocks.push(slice);
+              ecBlocks.push(rsEncode(slice, ecPerBlock));
+            }
+            for (let i = 0; i < g2Count; i++) {
+              const slice = dataCw.slice(offset, offset + g2Len);
+              offset += g2Len;
+              dataBlocks.push(slice);
+              ecBlocks.push(rsEncode(slice, ecPerBlock));
+            }
+
+            const out = [];
+            const maxDataLen = Math.max(g1Len, g2Len);
+            for (let c = 0; c < maxDataLen; c++) {
+              for (let b = 0; b < dataBlocks.length; b++) {
+                if (c < dataBlocks[b].length) out.push(dataBlocks[b][c]);
+              }
+            }
+            for (let c = 0; c < ecPerBlock; c++) {
+              for (let b = 0; b < ecBlocks.length; b++) {
+                out.push(ecBlocks[b][c]);
+              }
+            }
+            return out;
+          }
+
+          function bchFormat(mask) {
+            const data = (0b01 << 3) | mask; // EC Level L = 01
+            let d = data << 10;
+            const g = 0x537;
+            for (let i = 14; i >= 10; i--) {
+              if ((d >> i) & 1) d ^= g << (i - 10);
+            }
+            return ((data << 10) | d) ^ 0x5412;
+          }
+
+          function bchVersion(version) {
+            let d = version << 12;
+            const g = 0x1f25;
+            for (let i = 17; i >= 12; i--) {
+              if ((d >> i) & 1) d ^= g << (i - 12);
+            }
+            return (version << 12) | d;
+          }
+
+          function makeMatrix(version, codewords) {
+            const size = version * 4 + 17;
+            const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+            const fixed = Array.from({ length: size }, () => new Uint8Array(size));
+
+            const setModule = (r, c, val, isFixed) => {
+              if (r < 0 || r >= size || c < 0 || c >= size) return;
+              mat[r][c] = val ? 1 : 0;
+              if (isFixed) fixed[r][c] = 1;
+            };
+
+            const drawFinder = (r0, c0) => {
+              for (let dr = -1; dr <= 7; dr++) {
+                for (let dc = -1; dc <= 7; dc++) {
+                  const r = r0 + dr, c = c0 + dc;
+                  if (r < 0 || r >= size || c < 0 || c >= size) continue;
+                  const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                  const dark = inBox && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+                  setModule(r, c, dark ? 1 : 0, true);
+                }
+              }
+            };
+
+            drawFinder(0, 0);
+            drawFinder(0, size - 7);
+            drawFinder(size - 7, 0);
+
+            // Alignment patterns
+            const pos = SPECS[version][6];
+            for (let i = 0; i < pos.length; i++) {
+              for (let j = 0; j < pos.length; j++) {
+                const rCenter = pos[i], cCenter = pos[j];
+                if (fixed[rCenter][cCenter]) continue;
+                for (let dr = -2; dr <= 2; dr++) {
+                  for (let dc = -2; dc <= 2; dc++) {
+                    const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                    setModule(rCenter + dr, cCenter + dc, dark ? 1 : 0, true);
+                  }
+                }
+              }
+            }
+
+            // Timing patterns
+            for (let i = 8; i < size - 8; i++) {
+              const dark = i % 2 === 0 ? 1 : 0;
+              if (!fixed[6][i]) setModule(6, i, dark, true);
+              if (!fixed[i][6]) setModule(i, 6, dark, true);
+            }
+
+            // Dark module
+            setModule(size - 8, 8, 1, true);
+
+            // Reserve format info
+            for (let i = 0; i < 9; i++) {
+              if (i !== 6) {
+                fixed[8][i] = 1;
+                fixed[i][8] = 1;
+              }
+            }
+            for (let i = 0; i < 8; i++) {
+              fixed[8][size - 1 - i] = 1;
+              fixed[size - 1 - i][8] = 1;
+            }
+
+            // Version info (v >= 7)
+            if (version >= 7) {
+              const vBits = bchVersion(version);
+              for (let i = 0; i < 18; i++) {
+                const bit = (vBits >> i) & 1;
+                const r = Math.floor(i / 3);
+                const c = size - 11 + (i % 3);
+                setModule(r, c, bit, true);
+                setModule(c, r, bit, true);
+              }
+            }
+
+            // Place data bits
+            const bitStream = [];
+            for (let i = 0; i < codewords.length; i++) {
+              for (let b = 7; b >= 0; b--) bitStream.push((codewords[i] >> b) & 1);
+            }
+
+            let bitIdx = 0;
+            let upward = true;
+            for (let col = size - 1; col > 0; col -= 2) {
+              if (col === 6) col--;
+              for (let rowStep = 0; rowStep < size; rowStep++) {
+                const r = upward ? size - 1 - rowStep : rowStep;
+                for (let dc = 0; dc < 2; dc++) {
+                  const c = col - dc;
+                  if (!fixed[r][c]) {
+                    const bit = bitIdx < bitStream.length ? bitStream[bitIdx++] : 0;
+                    mat[r][c] = bit;
+                  }
+                }
+              }
+              upward = !upward;
+            }
+
+            // Pick best mask (0..7)
+            const maskFn = [
+              (r, c) => (r + c) % 2 === 0,
+              (r) => r % 2 === 0,
+              (r, c) => c % 3 === 0,
+              (r, c) => (r + c) % 3 === 0,
+              (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+              (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+              (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+              (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+            ];
+
+            let bestMask = 0;
+            let bestScore = Infinity;
+            let bestMat = null;
+
+            for (let m = 0; m < 8; m++) {
+              const cand = mat.map((row) => Int8Array.from(row));
+              for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                  if (!fixed[r][c] && maskFn[m](r, c)) {
+                    cand[r][c] ^= 1;
+                  }
+                }
+              }
+              // Write format info
+              const fmt = bchFormat(m);
+              for (let i = 0; i < 15; i++) {
+                const bit = (fmt >> i) & 1;
+                // Horizontal (MSB at col 0, LSB at size-1)
+                if (i < 8) cand[8][size - 1 - i] = bit;
+                else if (i === 8) cand[8][7] = bit;
+                else cand[8][14 - i] = bit;
+                // Vertical (LSB at row 0, MSB at size-1)
+                if (i < 6) cand[i][8] = bit;
+                else if (i < 8) cand[i + 1][8] = bit;
+                else cand[size - 15 + i][8] = bit;
+              }
+              cand[size - 8][8] = 1;
+
+              // Penalty rule 1 (runs) + rule 3 (dark ratio)
+              let penalty = 0;
+              let darkCount = 0;
+              for (let r = 0; r < size; r++) {
+                let rRun = 1, cRun = 1;
+                for (let c = 0; c < size; c++) {
+                  if (cand[r][c] === 1) darkCount++;
+                  if (c > 0) {
+                    if (cand[r][c] === cand[r][c - 1]) rRun++;
+                    else { if (rRun >= 5) penalty += rRun - 2; rRun = 1; }
+                    if (cand[c][r] === cand[c - 1][r]) cRun++;
+                    else { if (cRun >= 5) penalty += cRun - 2; cRun = 1; }
+                  }
+                }
+                if (rRun >= 5) penalty += rRun - 2;
+                if (cRun >= 5) penalty += cRun - 2;
+              }
+              const pct = Math.abs((darkCount * 100) / (size * size) - 50);
+              penalty += Math.floor(pct / 5) * 10;
+
+              if (penalty < bestScore) {
+                bestScore = penalty;
+                bestMask = m;
+                bestMat = cand;
+              }
+            }
+            return { size, matrix: bestMat, mask: bestMask };
+          }
+
+          function toSvg(text, altText) {
+            const bytes = encodeBytes(text);
+            const version = pickVersion(bytes.length);
+            if (!version) return null;
+            const cw = buildCodewords(bytes, version);
+            const { size, matrix } = makeMatrix(version, cw);
+            const quiet = 4;
+            const total = size + quiet * 2;
+            let rects = "";
+            for (let r = 0; r < size; r++) {
+              for (let c = 0; c < size; c++) {
+                if (matrix[r][c] === 1) {
+                  rects += '<rect x="' + (c + quiet) + '" y="' + (r + quiet) + '" width="1" height="1" />';
+                }
+              }
+            }
+            return (
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + " " + total + '" role="img" aria-label="' + escapeHtml(altText) + '" shape-rendering="crispEdges">' +
+              '<rect width="' + total + '" height="' + total + '" fill="#ffffff" />' +
+              '<g fill="#000000">' + rects + "</g>" +
+              "</svg>"
+            );
+          }
+
+          return { toSvg };
+        })();
+
+        /* =========================================================================
+           6. CSV PARSER & EXPORTER (RFC-4180 compliant + ';' fallback)
+           ========================================================================= */
+        const CsvModule = {
+          parseRows(text) {
+            const clean = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+            const firstLine = clean.split("\n")[0] || "";
+            const delimiter = firstLine.includes(";") && !firstLine.includes(",") ? ";" : ",";
+            const rows = [];
+            let row = [];
+            let cell = "";
+            let inQuotes = false;
+
+            for (let i = 0; i < clean.length; i++) {
+              const ch = clean[i];
+              const next = clean[i + 1];
+              if (inQuotes) {
+                if (ch === '"' && next === '"') {
+                  cell += '"';
+                  i++;
+                } else if (ch === '"') {
+                  inQuotes = false;
+                } else {
+                  cell += ch;
+                }
+              } else {
+                if (ch === '"') {
+                  inQuotes = true;
+                } else if (ch === delimiter) {
+                  row.push(cell.trim());
+                  cell = "";
+                } else if (ch === "\n") {
+                  row.push(cell.trim());
+                  if (row.some((v) => v !== "")) rows.push(row);
+                  row = [];
+                  cell = "";
+                } else {
+                  cell += ch;
+                }
+              }
+            }
+            row.push(cell.trim());
+            if (row.some((v) => v !== "")) rows.push(row);
+            return rows;
+          },
+
+          parseQuestionsFromGrid(rows) {
+            if (!rows || rows.length < 2) {
+              return { ok: false, error: "O ficheiro não contém cabeçalhos e linhas de perguntas suficientes." };
+            }
+            const headers = rows[0].map((h) => h.toLowerCase().trim());
+            const idxPrompt = headers.indexOf("enunciado");
+            const idxType = headers.indexOf("tipo");
+            const idxOptions = headers.indexOf("opcoes");
+            const idxCorrect = headers.indexOf("correta");
+            const idxExp = headers.indexOf("explicacao");
+
+            if (idxPrompt === -1 || idxType === -1 || idxCorrect === -1) {
+              return {
+                ok: false,
+                error: "Cabeçalhos obrigatórios em falta. Utilize exatamente: enunciado,tipo,opcoes,correta,explicacao."
+              };
+            }
+
+            const questions = [];
+            for (let r = 1; r < rows.length; r++) {
+              const lineNum = r + 1;
+              const cols = rows[r];
+              const prompt = (cols[idxPrompt] || "").trim();
+              const rawType = (cols[idxType] || "").toLowerCase().trim();
+              const rawOpts = idxOptions >= 0 ? (cols[idxOptions] || "").trim() : "";
+              const rawCorrect = (cols[idxCorrect] || "").trim();
+              const explanation = idxExp >= 0 ? (cols[idxExp] || "").trim() : "";
+
+              if (!prompt) {
+                return { ok: false, error: "Linha " + lineNum + ": o campo «enunciado» está vazio." };
+              }
+
+              if (rawType === "verdadeiro_falso" || rawType === "vf" || rawType === "true_false") {
+                const norm = rawCorrect.toLowerCase();
+                let correctIndex = -1;
+                if (norm === "verdadeiro" || norm === "v" || norm === "true" || norm === "1") correctIndex = 0;
+                else if (norm === "falso" || norm === "f" || norm === "false" || norm === "2") correctIndex = 1;
+                if (correctIndex === -1) {
+                  return {
+                    ok: false,
+                    error: "Linha " + lineNum + ": para verdadeiro_falso, «correta» deve ser Verdadeiro ou Falso."
+                  };
+                }
+                questions.push({
+                  id: uid("q"),
+                  type: "true_false",
+                  prompt,
+                  options: [t("trueLabel"), t("falseLabel")],
+                  correctIndex,
+                  explanation
+                });
+              } else if (rawType === "escolha_multipla" || rawType === "em" || rawType === "multiple_choice") {
+                const options = rawOpts.split("|").map((o) => o.trim()).filter(Boolean);
+                if (options.length < 2) {
+                  return {
+                    ok: false,
+                    error: "Linha " + lineNum + ": escolha_multipla requer pelo menos 2 opções separadas por «|» na coluna «opcoes»."
+                  };
+                }
+                let correctIndex = -1;
+                if (/^\d+$/.test(rawCorrect)) {
+                  const num = parseInt(rawCorrect, 10);
+                  if (num >= 1 && num <= options.length) correctIndex = num - 1;
+                } else {
+                  correctIndex = options.findIndex((o) => o.toLowerCase() === rawCorrect.toLowerCase());
+                }
+                if (correctIndex === -1) {
+                  return {
+                    ok: false,
+                    error: "Linha " + lineNum + ": o valor de «correta» («" + rawCorrect + "») não corresponde a nenhuma opção."
+                  };
+                }
+                questions.push({
+                  id: uid("q"),
+                  type: "multiple_choice",
+                  prompt,
+                  options,
+                  correctIndex,
+                  explanation
+                });
+              } else {
+                return {
+                  ok: false,
+                  error: "Linha " + lineNum + ": tipo desconhecido («" + rawType + "»). Use escolha_multipla ou verdadeiro_falso."
+                };
+              }
+            }
+
+            return { ok: true, questions };
+          },
+
+          downloadTemplate() {
+            const csv = [
+              "enunciado,tipo,opcoes,correta,explicacao",
+              '"Qual é o objetivo principal de um texto alternativo (alt) numa imagem?",escolha_multipla,"Aumentar o tamanho do ficheiro|Descrever a imagem para leitores de ecrã|Aplicar filtros de cor",2,"O atributo alt permite que leitores de ecrã comuniquem o conteúdo visual."',
+              '"No Saber Já, definir duração 0 significa que o simulado não tem limite de tempo.",verdadeiro_falso,"",Verdadeiro,"O valor 0 desativa a contagem decrescente."'
+            ].join("\n");
+            const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "modelo_perguntas_saber_ja.csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          },
+
+          exportQuizQuestions(title, questions) {
+            const escCsv = (val) => '"' + String(val || "").replace(/"/g, '""') + '"';
+            const lines = ["enunciado,tipo,opcoes,correta,explicacao"];
+            questions.forEach((q) => {
+              const tipo = q.type === "true_false" ? "verdadeiro_falso" : "escolha_multipla";
+              const opcoes = q.type === "true_false" ? "" : q.options.join("|");
+              const correta = q.type === "true_false" ? (q.correctIndex === 0 ? "Verdadeiro" : "Falso") : String(q.correctIndex + 1);
+              lines.push([escCsv(q.prompt), tipo, escCsv(opcoes), escCsv(correta), escCsv(q.explanation)].join(","));
+            });
+            const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = (title || "simulado").toLowerCase().replace(/[^a-z0-9]+/gi, "_") + "_perguntas.csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }
+        };
+
+        /* =========================================================================
+           7. APPLICATION STATE & DATA HELPERS
+           ========================================================================= */
+        const state = {
+          screen: "inicio",
+          users: [],
+          session: null,
+          quizzes: [],
+          questions: [],
+          attempts: [],
+          preferences: { ...DEFAULT_PREFS },
+          globalError: "",
+          // Screen-specific working state
+          authForm: { email: "", password: "", showPw: false, error: "", success: "" },
+          filters: { search: "", topic: "all", status: "all" },
+          editor: null,
+          runner: null,
+          lastAttemptId: null,
+          shareQuizId: null,
+          shareFeedback: "",
+          a11yNotice: ""
+        };
+
+        function loadAllData() {
+          state.users = StorageService.read(STORAGE_KEYS.users, []);
+          state.session = StorageService.read(STORAGE_KEYS.session, null);
+          state.quizzes = StorageService.read(STORAGE_KEYS.quizzes, []);
+          state.questions = StorageService.read(STORAGE_KEYS.questions, []);
+          state.attempts = StorageService.read(STORAGE_KEYS.attempts, []);
+          const savedPrefs = StorageService.read(STORAGE_KEYS.preferences, {});
+          state.preferences = { ...DEFAULT_PREFS, ...savedPrefs };
+        }
+
+        function getQuestionsForQuiz(quizId) {
+          return state.questions
+            .filter((q) => q.quizId === quizId)
+            .sort((a, b) => (a.order || 0) - (b.order || 0));
+        }
+
+        function getQuizById(quizId) {
+          return state.quizzes.find((q) => q.id === quizId) || null;
+        }
+
+        function applyPreferencesToDom() {
+          const prefs = state.preferences;
+          const html = document.documentElement;
+          html.setAttribute("data-font-scale", prefs.fontScale || "1");
+          html.classList.toggle("high-contrast", Boolean(prefs.highContrast));
+          html.classList.toggle("reduce-motion", Boolean(prefs.reduceMotion));
+          html.classList.toggle("keyboard-focus-always", Boolean(prefs.keyboardHints));
+          html.setAttribute("lang", prefs.language || "pt-PT");
+        }
+
+        function loadDemoQuizzes() {
+          const now = new Date().toISOString();
+          const q1Id = uid("sim");
+          const q2Id = uid("sim");
+
+          const demoQuizzes = [
+            {
+              id: q1Id,
+              title: "Fundamentos de Acessibilidade Web (Demonstração)",
+              description: "Simulado de demonstração sobre boas práticas WCAG, navegação por teclado e leitores de ecrã.",
+              topic: "Acessibilidade Digital",
+              durationMinutes: 5,
+              createdAt: now,
+              updatedAt: now
+            },
+            {
+              id: q2Id,
+              title: "Comunicação Profissional e Atendimento (Demonstração)",
+              description: "Simulado de treino para equipas de formação e recursos humanos com foco em clareza e resolução de problemas.",
+              topic: "Recursos Humanos",
+              durationMinutes: 0,
+              createdAt: now,
+              updatedAt: now
+            }
+          ];
+
+          const demoQuestions = [
+            {
+              id: uid("q"),
+              quizId: q1Id,
+              order: 0,
+              type: "multiple_choice",
+              prompt: "Qual é o rácio mínimo de contraste recomendado para texto normal segundo as diretrizes WCAG AA?",
+              options: ["2,5 : 1", "4,5 : 1", "10 : 1"],
+              correctIndex: 1,
+              explanation: "O nível AA exige pelo menos 4,5:1 para texto normal e 3:1 para texto grande."
+            },
+            {
+              id: uid("q"),
+              quizId: q1Id,
+              order: 1,
+              type: "true_false",
+              prompt: "É aceitável indicar se uma resposta está certa ou errada utilizando apenas a cor vermelha ou verde.",
+              options: ["Verdadeiro", "Falso"],
+              correctIndex: 1,
+              explanation: "Nunca se deve comunicar estados apenas pela cor; devem existir sempre texto ou ícones associados."
+            },
+            {
+              id: uid("q"),
+              quizId: q1Id,
+              order: 2,
+              type: "multiple_choice",
+              prompt: "Que elemento HTML é o mais indicado para agrupar uma pergunta e as suas opções de escolha múltipla?",
+              options: ["Uma sequência de elementos <div> sem rótulos", "Um <fieldset> com <legend> descritiva", "Uma tabela de apresentação"],
+              correctIndex: 1,
+              explanation: "O par <fieldset> e <legend> permite que os leitores de ecrã associem automaticamente o enunciado às opções."
+            },
+            {
+              id: uid("q"),
+              quizId: q2Id,
+              order: 0,
+              type: "multiple_choice",
+              prompt: "Numa mensagem de erro dirigida a um formando ou candidato, o que deve constar sempre?",
+              options: ["Apenas um código numérico interno", "A causa clara do problema e o próximo passo concreto", "Uma expressão técnica em inglês sem contexto"],
+              correctIndex: 1,
+              explanation: "Mensagens úteis explicam o que aconteceu e indicam o que a pessoa pode fazer a seguir."
+            },
+            {
+              id: uid("q"),
+              quizId: q2Id,
+              order: 1,
+              type: "true_false",
+              prompt: "Definir um simulado com duração 0 permite que o candidato responda sem limite de tempo.",
+              options: ["Verdadeiro", "Falso"],
+              correctIndex: 0,
+              explanation: "A duração zero corresponde ao modo «Sem limite»."
+            }
+          ];
+
+          state.quizzes = [...demoQuizzes, ...state.quizzes];
+          state.questions = [...demoQuestions, ...state.questions];
+          StorageService.write(STORAGE_KEYS.quizzes, state.quizzes);
+          StorageService.write(STORAGE_KEYS.questions, state.questions);
+          announce("Simulados de demonstração carregados.");
+          render();
+        }
+
+        /* =========================================================================
+           8. NAVIGATION & URL ROUTING
+           ========================================================================= */
+        function stopRunnerTimer() {
+          if (state.runner && state.runner.intervalId) {
+            window.clearInterval(state.runner.intervalId);
+            state.runner.intervalId = null;
+          }
+        }
+
+        function navigate(screen, opts) {
+          if (screen !== "realizar") {
+            stopRunnerTimer();
+          }
+          state.screen = screen;
+          if (opts && opts.quizId) {
+            if (screen === "partilhar") {
+              state.shareQuizId = opts.quizId;
+              state.shareFeedback = "";
+            }
+            if (screen === "resultados") state.lastAttemptId = opts.attemptId || state.lastAttemptId;
+          }
+          if (screen === "criar" && (!opts || !opts.keepEditor)) {
+            initEditor(opts && opts.editQuizId ? opts.editQuizId : null);
+          }
+          if (screen === "realizar" && opts && opts.startQuizId) {
+            startQuizRun(opts.startQuizId);
+          }
+
+          const targetHash = screen === "partilhar" && state.shareQuizId
+            ? "#partilhar=" + encodeURIComponent(state.shareQuizId)
+            : "#" + screen;
+          if (window.location.hash !== targetHash && screen !== "realizar" && screen !== "resultados") {
+            try {
+              history.replaceState(null, "", targetHash);
+            } catch (_) {
+              window.location.hash = targetHash;
+            }
+          }
+
+          render();
+          const main = document.getElementById("main-content");
+          if (main) main.focus({ preventScroll: false });
+          if (state.preferences.screenReaderOpt) {
+            announce("Ecrã atual: " + getScreenHeading(screen));
+          }
+        }
+
+        function getScreenHeading(screen) {
+          const map = {
+            conta: t("authTitle"),
+            inicio: t("homeGreetingAnon"),
+            simulados: t("quizzesTitle"),
+            criar: state.editor && state.editor.id ? t("editTitle") : t("createTitle"),
+            realizar: state.runner ? state.runner.quizTitle : t("quizzesTitle"),
+            resultados: t("resultsTitle"),
+            partilhar: t("shareTitle"),
+            acessibilidade: t("a11yTitle")
+          };
+          return map[screen] || "Saber Já";
+        }
+
+        function handleInitialHash() {
+          const hash = window.location.hash || "";
+          if (hash.startsWith("#abrir=")) {
+            const id = decodeURIComponent(hash.slice(7));
+            const quiz = getQuizById(id);
+            if (quiz) {
+              startQuizRun(quiz.id);
+              state.screen = "realizar";
+              return;
+            }
+            state.shareQuizId = id;
+            state.screen = "partilhar";
+            return;
+          }
+          if (hash.startsWith("#partilhar=")) {
+            const id = decodeURIComponent(hash.slice(11));
+            state.shareQuizId = id || null;
+            state.screen = "partilhar";
+            return;
+          }
+          const clean = hash.replace(/^#/, "");
+          const valid = ["inicio", "simulados", "criar", "partilhar", "acessibilidade", "conta"];
+          if (valid.includes(clean)) {
+            if (clean === "criar") initEditor(null);
+            state.screen = clean;
+          }
+        }
+
+        /* =========================================================================
+           9. MODAL DIALOG SERVICE (No window.alert / window.confirm)
+           ========================================================================= */
+        let lastFocusedBeforeModal = null;
+
+        function openModal({ title, body, confirmLabel, cancelLabel, danger, onConfirm }) {
+          lastFocusedBeforeModal = document.activeElement;
+          const root = document.getElementById("modal-root");
+          const card = document.getElementById("modal-card");
+          card.innerHTML =
+            '<h2 id="modal-title">' + escapeHtml(title) + "</h2>" +
+            '<p id="modal-desc">' + escapeHtml(body) + "</p>" +
+            '<div class="row-wrap" style="justify-content:flex-end;margin-top:20px;">' +
+              '<button type="button" class="btn btn-secondary" id="modal-cancel-btn">' + escapeHtml(cancelLabel || t("btnCancel")) + "</button>" +
+              '<button type="button" class="btn ' + (danger ? "btn-danger" : "btn-primary") + '" id="modal-confirm-btn">' + escapeHtml(confirmLabel || t("btnConfirm")) + "</button>" +
+            "</div>";
+          root.hidden = false;
+          root.setAttribute("aria-describedby", "modal-desc");
+
+          const cancelBtn = document.getElementById("modal-cancel-btn");
+          const confirmBtn = document.getElementById("modal-confirm-btn");
+          cancelBtn.addEventListener("click", closeModal);
+          confirmBtn.addEventListener("click", () => {
+            closeModal();
+            if (typeof onConfirm === "function") onConfirm();
+          });
+          cancelBtn.focus();
+        }
+
+        function closeModal() {
+          const root = document.getElementById("modal-root");
+          if (root.hidden) return;
+          root.hidden = true;
+          if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+            lastFocusedBeforeModal.focus();
+          }
+        }
+
+        /* =========================================================================
+           10. SCREEN LOGIC: EDITOR, RUNNER, AUTH, SHARE
+           ========================================================================= */
+        function initEditor(quizId) {
+          if (quizId) {
+            const existing = getQuizById(quizId);
+            if (existing) {
+              const qs = getQuestionsForQuiz(quizId).map((q) => ({
+                id: q.id,
+                type: q.type,
+                prompt: q.prompt,
+                options: [...q.options],
+                correctIndex: q.correctIndex,
+                explanation: q.explanation || ""
+              }));
+              state.editor = {
+                id: existing.id,
+                title: existing.title,
+                description: existing.description || "",
+                topic: existing.topic || "",
+                durationMinutes: Number(existing.durationMinutes || 0),
+                questions: qs,
+                errors: [],
+                importFeedback: null
+              };
+              return;
+            }
+          }
+          state.editor = {
+            id: null,
+            title: "",
+            description: "",
+            topic: "",
+            durationMinutes: 10,
+            questions: [
+              {
+                id: uid("q"),
+                type: "multiple_choice",
+                prompt: "",
+                options: ["", ""],
+                correctIndex: 0,
+                explanation: ""
+              }
+            ],
+            errors: [],
+            importFeedback: null
+          };
+        }
+
+        function saveEditorQuiz() {
+          const ed = state.editor;
+          if (!ed) return;
+          const errors = [];
+          if (!ed.title.trim()) {
+            errors.push(t("errRequiredTitle"));
+          }
+          if (!ed.questions.length) {
+            errors.push(t("errNoQuestions"));
+          }
+          ed.questions.forEach((q, idx) => {
+            const num = idx + 1;
+            const hasPrompt = q.prompt.trim().length > 0;
+            const hasOpts = q.type === "true_false"
+              ? true
+              : q.options.length >= 2 && q.options.every((o) => o.trim().length > 0);
+            const hasCorrect = Number.isInteger(q.correctIndex) && q.correctIndex >= 0 &&
+              (q.type === "true_false" ? q.correctIndex <= 1 : q.correctIndex < q.options.length);
+            if (!hasPrompt || !hasOpts || !hasCorrect) {
+              errors.push(t("errQuestionInvalid", { n: num }));
+            }
+          });
+
+          if (errors.length > 0) {
+            ed.errors = errors;
+            render();
+            announce(errors[0], true);
+            return;
+          }
+
+          const now = new Date().toISOString();
+          const quizId = ed.id || uid("sim");
+          const quizObj = {
+            id: quizId,
+            title: ed.title.trim(),
+            description: ed.description.trim(),
+            topic: ed.topic.trim() || "Geral",
+            durationMinutes: Math.max(0, parseInt(ed.durationMinutes, 10) || 0),
+            createdAt: ed.id ? (getQuizById(ed.id)?.createdAt || now) : now,
+            updatedAt: now
+          };
+
+          if (ed.id) {
+            state.quizzes = state.quizzes.map((q) => (q.id === ed.id ? quizObj : q));
+          } else {
+            state.quizzes = [quizObj, ...state.quizzes];
+          }
+
+          const otherQuestions = state.questions.filter((q) => q.quizId !== quizId);
+          const savedQuestions = ed.questions.map((q, idx) => ({
+            id: q.id || uid("q"),
+            quizId,
+            order: idx,
+            type: q.type,
+            prompt: q.prompt.trim(),
+            options: q.type === "true_false" ? [t("trueLabel"), t("falseLabel")] : q.options.map((o) => o.trim()),
+            correctIndex: q.correctIndex,
+            explanation: q.explanation.trim()
+          }));
+
+          state.questions = [...otherQuestions, ...savedQuestions];
+          StorageService.write(STORAGE_KEYS.quizzes, state.quizzes);
+          StorageService.write(STORAGE_KEYS.questions, state.questions);
+          announce(t("savedMsg"));
+          navigate("simulados");
+        }
+
+        function startQuizRun(quizId) {
+          stopRunnerTimer();
+          const quiz = getQuizById(quizId);
+          const questions = getQuestionsForQuiz(quizId);
+          const durationMin = quiz ? Number(quiz.durationMinutes || 0) : 0;
+          const totalSec = durationMin > 0 ? durationMin * 60 : 0;
+
+          state.runner = {
+            quizId,
+            quizTitle: quiz ? quiz.title : "",
+            questions,
+            currentIndex: 0,
+            answers: new Array(questions.length).fill(null),
+            hasDuration: totalSec > 0,
+            totalSeconds: totalSec,
+            remainingSeconds: totalSec,
+            startedAt: Date.now(),
+            urgentAnnounced: false,
+            intervalId: null
+          };
+
+          if (totalSec > 0 && questions.length > 0) {
+            state.runner.intervalId = window.setInterval(() => {
+              if (!state.runner || state.screen !== "realizar") {
+                stopRunnerTimer();
+                return;
+              }
+              state.runner.remainingSeconds -= 1;
+              const rem = state.runner.remainingSeconds;
+              const threshold = state.runner.totalSeconds <= 60 ? 20 : 60;
+
+              if (rem <= threshold && rem > 0 && !state.runner.urgentAnnounced) {
+                state.runner.urgentAnnounced = true;
+                announce(t("runnerTimeAlmostUp"), true);
+                render();
+                return;
+              }
+
+              if (rem <= 0) {
+                stopRunnerTimer();
+                submitQuizAttempt(true);
+                return;
+              }
+
+              // Lightweight DOM update for timer without full re-render on every second
+              const timerEl = document.getElementById("runner-timer-value");
+              if (timerEl) {
+                timerEl.textContent = formatSeconds(rem);
+              }
+            }, 1000);
+          }
+        }
+
+        function submitQuizAttempt(timedOut) {
+          stopRunnerTimer();
+          const run = state.runner;
+          if (!run) return;
+
+          let correctCount = 0;
+          const reviewItems = run.questions.map((q, idx) => {
+            const given = run.answers[idx];
+            const isCorrect = given !== null && given === q.correctIndex;
+            if (isCorrect) correctCount++;
+            return {
+              questionId: q.id,
+              prompt: q.prompt,
+              options: q.options,
+              givenIndex: given,
+              correctIndex: q.correctIndex,
+              isCorrect,
+              explanation: q.explanation || ""
+            };
+          });
+
+          const total = run.questions.length;
+          const percentage = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+          const elapsedSeconds = Math.max(1, Math.round((Date.now() - run.startedAt) / 1000));
+
+          const attempt = {
+            id: uid("att"),
+            quizId: run.quizId,
+            quizTitle: run.quizTitle,
+            userId: state.session ? state.session.id : "local-anon",
+            submittedAt: new Date().toISOString(),
+            timedOut: Boolean(timedOut),
+            score: correctCount,
+            total,
+            percentage,
+            elapsedSeconds,
+            items: reviewItems
+          };
+
+          state.attempts = [attempt, ...state.attempts];
+          StorageService.write(STORAGE_KEYS.attempts, state.attempts);
+          state.lastAttemptId = attempt.id;
+          state.runner = null;
+          announce(timedOut ? t("resultsTimeoutBanner") : t("resultsCompletedBanner"), Boolean(timedOut));
+          navigate("resultados", { attemptId: attempt.id });
+        }
+
+        function getShareUrlForQuiz(quizId) {
+          if (!quizId) return "";
+          const base = window.location.href.split("#")[0];
+          return base + "#abrir=" + encodeURIComponent(quizId);
+        }
+
+        function isLocalEnvironment() {
+          const proto = window.location.protocol;
+          const host = window.location.hostname;
+          return proto === "file:" || host === "localhost" || host === "127.0.0.1" || host === "";
+        }
+
+        /* =========================================================================
+           11. RENDER FUNCTIONS FOR ALL 8 SCREENS
+           ========================================================================= */
+        function renderHeader() {
+          const skip = document.getElementById("skip-link");
+          if (skip) skip.textContent = t("skipLink");
+
+          const nav = document.getElementById("main-nav");
+          nav.setAttribute("aria-label", t("navLabel"));
+
+          const navItems = [
+            { id: "inicio", label: t("navHome") },
+            { id: "simulados", label: t("navQuizzes") },
+            { id: "criar", label: t("navCreate") },
+            { id: "partilhar", label: t("navShare") },
+            { id: "conta", label: state.session ? state.session.email.split("@")[0] : t("navAccount") }
+          ];
+
+          nav.innerHTML = navItems
+            .map((item) => {
+              const current = state.screen === item.id ? ' aria-current="page"' : "";
+              return '<button type="button" class="nav-btn" data-nav="' + item.id + '"' + current + ">" + escapeHtml(item.label) + "</button>";
+            })
+            .join("");
+
+          nav.querySelectorAll("[data-nav]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const target = btn.getAttribute("data-nav");
+              navigate(target);
+            });
+          });
+
+          const actions = document.getElementById("header-actions");
+          const a11yCurrent = state.screen === "acessibilidade" ? ' aria-current="page"' : "";
+          const lang = state.preferences.language || "pt-PT";
+
+          actions.innerHTML =
+            '<label for="header-lang-select" class="sr-only">' + escapeHtml(t("langLabel")) + "</label>" +
+            '<select id="header-lang-select" class="lang-select" aria-label="' + escapeHtml(t("langLabel")) + '">' +
+              '<option value="pt-PT"' + (lang === "pt-PT" ? " selected" : "") + ">PT</option>" +
+              '<option value="en"' + (lang === "en" ? " selected" : "") + ">EN</option>" +
+              '<option value="es"' + (lang === "es" ? " selected" : "") + ">ES</option>" +
+            "</select>" +
+            '<button type="button" class="header-a11y-btn" id="header-a11y-btn"' + a11yCurrent + ">" +
+              iconSvg("a11y") +
+              "<span>" + escapeHtml(t("navA11y")) + "</span>" +
+            "</button>";
+
+          document.getElementById("header-a11y-btn").addEventListener("click", () => navigate("acessibilidade"));
+          document.getElementById("header-lang-select").addEventListener("change", (e) => {
+            state.preferences.language = e.target.value;
+            StorageService.write(STORAGE_KEYS.preferences, state.preferences);
+            applyPreferencesToDom();
+            render();
+          });
+
+          document.getElementById("brand-link").onclick = (e) => {
+            e.preventDefault();
+            navigate("inicio");
+          };
+        }
+
+        function renderFooter() {
+          const footer = document.getElementById("site-footer");
+          footer.innerHTML =
+            '<div class="footer-inner">' +
+              "<div>" +
+                "<h3>Saber Já</h3>" +
+                "<p>Plataforma num único ficheiro HTML para criar, organizar, realizar e partilhar simulados com correção automática.</p>" +
+                "<p>Os simulados, perguntas, tentativas e preferências de acessibilidade são guardados apenas neste navegador (<code>localStorage</code>) e não são sincronizados entre dispositivos.</p>" +
+              "</div>" +
+              "<div>" +
+                "<h3>" + escapeHtml(t("footerLocalTitle")) + "</h3>" +
+                '<ul class="footer-list">' +
+                  "<li>Criação, edição, reordenação e eliminação de simulados.</li>" +
+                  "<li>Realização com temporizador, mapa de perguntas e correção automática.</li>" +
+                  "<li>Importação/exportação CSV e geração nativa de código QR em SVG.</li>" +
+                  "<li>Preferências de acessibilidade e impressão / Guardar como PDF.</li>" +
+                "</ul>" +
+              "</div>" +
+              "<div>" +
+                "<h3>" + escapeHtml(t("footerServerTitle")) + "</h3>" +
+                '<ul class="footer-list">' +
+                  "<li>Autenticação: demonstração local apenas (sem servidor ou segurança de produção).</li>" +
+                  "<li>Partilha pública entre dispositivos: requer alojamento web e servidor.</li>" +
+                  "<li>Importação .xlsx: opcional via biblioteca externa SheetJS quando online.</li>" +
+                  "<li>Tradução automática externa: compatível com o tradutor do navegador, além dos idiomas integrados.</li>" +
+                "</ul>" +
+              "</div>" +
+            "</div>";
+        }
+
+        function renderAuthScreen(main) {
+          const f = state.authForm;
+          let html =
+            '<div class="page-header">' +
+              "<div>" +
+                "<h1>" + escapeHtml(t("authTitle")) + "</h1>" +
+                '<p class="page-subtitle">' + escapeHtml(t("authSubtitle")) + "</p>" +
+              "</div>" +
+            "</div>" +
+            '<div class="alert alert-info" role="note">' +
+              '<span class="alert-icon">' + iconSvg("info") + "</span>" +
+              '<div class="alert-body">' +
+                '<div class="alert-title">' + escapeHtml(t("authDemoBannerTitle")) + "</div>" +
+                "<div>" + escapeHtml(t("authDemoBannerBody")) + "</div>" +
+              "</div>" +
+            "</div>";
+
+          if (state.session) {
+            html +=
+              '<section class="card stack-md" style="max-width:560px;">' +
+                '<div class="alert alert-success" role="status" style="margin-bottom:0;">' +
+                  '<span class="alert-icon">' + iconSvg("check") + "</span>" +
+                  '<div class="alert-body">' +
+                    '<div class="alert-title">' + escapeHtml(t("authSignedInAs")) + "</div>" +
+                    "<div><strong>" + escapeHtml(state.session.email) + "</strong></div>" +
+                  "</div>" +
+                "</div>" +
+                '<div class="row-wrap">' +
+                  '<button type="button" class="btn btn-primary" id="auth-go-home">' + escapeHtml(t("navHome")) + "</button>" +
+                  '<button type="button" class="btn btn-secondary" id="auth-signout-btn">' + escapeHtml(t("authSignOut")) + "</button>" +
+                "</div>" +
+              "</section>";
+            main.innerHTML = html;
+            document.getElementById("auth-go-home").addEventListener("click", () => navigate("inicio"));
+            document.getElementById("auth-signout-btn").addEventListener("click", () => {
+              state.session = null;
+              StorageService.write(STORAGE_KEYS.session, null);
+              state.authForm.error = "";
+              state.authForm.success = "";
+              announce(t("authSignOut"));
+              render();
+            });
+            return;
+          }
+
+          html +=
+            '<section class="card stack-md" style="max-width:560px;">' +
+              (f.error
+                ? '<div class="alert alert-error" role="alert" style="margin-bottom:0;"><span class="alert-icon">' + iconSvg("warn") + '</span><div class="alert-body">' + escapeHtml(f.error) + "</div></div>"
+                : "") +
+              (f.success
+                ? '<div class="alert alert-success" role="status" style="margin-bottom:0;"><span class="alert-icon">' + iconSvg("check") + '</span><div class="alert-body">' + escapeHtml(f.success) + "</div></div>"
+                : "") +
+              '<form id="auth-form" novalidate class="stack-md">' +
+                '<div class="field">' +
+                  '<label class="field-label" for="auth-email">' + escapeHtml(t("authEmail")) + "</label>" +
+                  '<input class="input" id="auth-email" type="email" autocomplete="email" value="' + escapeHtml(f.email) + '" required />' +
+                "</div>" +
+                '<div class="field">' +
+                  '<label class="field-label" for="auth-password">' + escapeHtml(t("authPassword")) + "</label>" +
+                  '<div class="password-wrap">' +
+                    '<input class="input" id="auth-password" type="' + (f.showPw ? "text" : "password") + '" autocomplete="current-password" value="' + escapeHtml(f.password) + '" required />' +
+                    '<button type="button" class="btn btn-secondary" id="toggle-pw-btn" aria-pressed="' + String(f.showPw) + '">' + escapeHtml(f.showPw ? t("authHidePw") : t("authShowPw")) + "</button>" +
+                  "</div>" +
+                "</div>" +
+                '<div class="row-wrap">' +
+                  '<button type="submit" class="btn btn-primary" data-auth-mode="signin">' + escapeHtml(t("authSignIn")) + "</button>" +
+                  '<button type="button" class="btn btn-secondary" id="auth-signup-btn">' + escapeHtml(t("authSignUp")) + "</button>" +
+                "</div>" +
+              "</form>" +
+            "</section>";
+
+          main.innerHTML = html;
+
+          const emailEl = document.getElementById("auth-email");
+          const pwEl = document.getElementById("auth-password");
+          emailEl.addEventListener("input", (e) => { state.authForm.email = e.target.value; });
+          pwEl.addEventListener("input", (e) => { state.authForm.password = e.target.value; });
+
+          document.getElementById("toggle-pw-btn").addEventListener("click", () => {
+            state.authForm.showPw = !state.authForm.showPw;
+            render();
+          });
+
+          const handleAuth = (mode) => {
+            const email = state.authForm.email.trim().toLowerCase();
+            const pw = state.authForm.password;
+            state.authForm.error = "";
+            state.authForm.success = "";
+
+            if (!email) {
+              state.authForm.error = t("authErrEmptyEmail");
+              render();
+              document.getElementById("auth-email")?.focus();
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              state.authForm.error = t("authErrInvalidEmail");
+              render();
+              document.getElementById("auth-email")?.focus();
+              return;
+            }
+            if (!pw) {
+              state.authForm.error = t("authErrEmptyPw");
+              render();
+              document.getElementById("auth-password")?.focus();
+              return;
+            }
+
+            if (mode === "signup") {
+              if (pw.length < 6) {
+                state.authForm.error = t("authErrShortPw");
+                render();
+                document.getElementById("auth-password")?.focus();
+                return;
+              }
+              const exists = state.users.find((u) => u.email === email);
+              if (exists) {
+                state.authForm.error = t("authErrExists");
+                render();
+                return;
+              }
+              const newUser = {
+                id: uid("usr"),
+                email,
+                demoPassLen: pw.length,
+                demoCheck: btoa(unescape(encodeURIComponent(email + ":" + pw))),
+                createdAt: new Date().toISOString()
+              };
+              state.users.push(newUser);
+              StorageService.write(STORAGE_KEYS.users, state.users);
+              state.session = { id: newUser.id, email: newUser.email };
+              StorageService.write(STORAGE_KEYS.session, state.session);
+              state.authForm.password = "";
+              state.authForm.success = t("authSuccessUp");
+              announce(t("authSuccessUp"));
+              render();
+            } else {
+              const match = state.users.find((u) => u.email === email);
+              const expected = btoa(unescape(encodeURIComponent(email + ":" + pw)));
+              if (!match || match.demoCheck !== expected) {
+                state.authForm.error = t("authErrInvalidCreds");
+                render();
+                return;
+              }
+              state.session = { id: match.id, email: match.email };
+              StorageService.write(STORAGE_KEYS.session, state.session);
+              state.authForm.password = "";
+              state.authForm.success = t("authSuccessIn");
+              announce(t("authSuccessIn"));
+              render();
+            }
+          };
+
+          document.getElementById("auth-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            handleAuth("signin");
+          });
+          document.getElementById("auth-signup-btn").addEventListener("click", () => handleAuth("signup"));
+        }
+
+        function renderHomeScreen(main) {
+          const totalQuizzes = state.quizzes.length;
+          const totalAttempts = state.attempts.length;
+          const avgScore = totalAttempts > 0
+            ? Math.round(state.attempts.reduce((sum, a) => sum + (a.percentage || 0), 0) / totalAttempts)
+            : 0;
+
+          const greeting = state.session
+            ? t("homeGreetingUser") + " " + state.session.email.split("@")[0]
+            : t("homeGreetingAnon");
+
+          let html =
+            '<div class="page-header">' +
+              "<div>" +
+                "<h1>" + escapeHtml(greeting) + "</h1>" +
+                '<p class="page-subtitle">' + escapeHtml(t("homeSubtitle")) + "</p>" +
+              "</div>" +
+              '<div class="row-wrap">' +
+                '<button type="button" class="btn btn-secondary" id="home-view-btn">' + escapeHtml(t("btnViewQuizzes")) + "</button>" +
+                '<button type="button" class="btn btn-primary" id="home-create-btn">' + escapeHtml(t("btnCreateQuiz")) + "</button>" +
+              "</div>" +
+            "</div>" +
+            '<section class="grid-metrics" aria-label="Resumo">' +
+              '<div class="metric-box"><div class="metric-label">' + escapeHtml(t("metricAvailable")) + '</div><div class="metric-value">' + totalQuizzes + "</div></div>" +
+              '<div class="metric-box"><div class="metric-label">' + escapeHtml(t("metricCompleted")) + '</div><div class="metric-value">' + totalAttempts + "</div></div>" +
+              '<div class="metric-box"><div class="metric-label">' + escapeHtml(t("metricAverage")) + '</div><div class="metric-value">' + (totalAttempts > 0 ? avgScore + "%" : "—") + "</div></div>" +
+            "</section>";
+
+          if (totalQuizzes === 0) {
+            html +=
+              '<section class="card stack-md">' +
+                "<h2>" + escapeHtml(t("homeEmptyTitle")) + "</h2>" +
+                "<p>" + escapeHtml(t("homeEmptyBody")) + "</p>" +
+                '<div class="row-wrap">' +
+                  '<button type="button" class="btn btn-primary" id="home-empty-create">' + escapeHtml(t("btnCreateQuiz")) + "</button>" +
+                  '<button type="button" class="btn btn-secondary" id="home-load-demo">' + escapeHtml(t("btnLoadDemo")) + "</button>" +
+                "</div>" +
+              "</section>";
+          } else {
+            const recent = state.quizzes.slice(0, 4);
+            html += '<section class="stack-md"><h2>' + escapeHtml(t("recentTitle")) + '</h2><div class="quiz-grid">';
+            recent.forEach((quiz) => {
+              const qs = getQuestionsForQuiz(quiz.id);
+              const qCount = qs.length;
+              const durText = quiz.durationMinutes > 0 ? quiz.durationMinutes + " " + t("minutesShort") : t("noLimit");
+              html +=
+                '<article class="quiz-card">' +
+                  '<div class="stack-sm">' +
+                    "<h3>" + escapeHtml(quiz.title) + "</h3>" +
+                    '<div class="quiz-meta">' +
+                      "<span>" + qCount + " " + escapeHtml(qCount === 1 ? t("questionWord") : t("questionsWord")) + "</span>" +
+                      '<span aria-hidden="true">·</span>' +
+                      "<span>" + escapeHtml(durText) + "</span>" +
+                    "</div>" +
+                  "</div>" +
+                  '<div class="row-wrap">' +
+                    '<button type="button" class="btn btn-primary" data-start-quiz="' + escapeHtml(quiz.id) + '">' + escapeHtml(t("btnStart")) + "</button>" +
+                  "</div>" +
+                "</article>";
+            });
+            html += "</div></section>";
+          }
+
+          if (totalAttempts > 0) {
+            html += '<section class="stack-md" style="margin-top:28px;"><h2>' + escapeHtml(t("attemptsTitle")) + '</h2><div class="stack-sm">';
+            state.attempts.slice(0, 3).forEach((att) => {
+              html +=
+                '<div class="card-subtle row-wrap" style="justify-content:space-between;">' +
+                  "<div>" +
+                    "<strong>" + escapeHtml(att.quizTitle) + "</strong>" +
+                    '<div class="quiz-meta">' +
+                      "<span>" + att.score + " / " + att.total + " (" + att.percentage + "%)</span>" +
+                      '<span aria-hidden="true">·</span>' +
+                      "<span>" + escapeHtml(new Date(att.submittedAt).toLocaleString(state.preferences.language || "pt-PT")) + "</span>" +
+                    "</div>" +
+                  "</div>" +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-view-attempt="' + escapeHtml(att.id) + '">Ver resultados</button>' +
+                "</div>";
+            });
+            html += "</div></section>";
+          }
+
+          main.innerHTML = html;
+
+          document.getElementById("home-view-btn").addEventListener("click", () => navigate("simulados"));
+          document.getElementById("home-create-btn").addEventListener("click", () => navigate("criar"));
+          const emptyCreate = document.getElementById("home-empty-create");
+          if (emptyCreate) emptyCreate.addEventListener("click", () => navigate("criar"));
+          const loadDemo = document.getElementById("home-load-demo");
+          if (loadDemo) loadDemo.addEventListener("click", loadDemoQuizzes);
+
+          main.querySelectorAll("[data-start-quiz]").forEach((btn) => {
+            btn.addEventListener("click", () => navigate("realizar", { startQuizId: btn.getAttribute("data-start-quiz") }));
+          });
+          main.querySelectorAll("[data-view-attempt]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.lastAttemptId = btn.getAttribute("data-view-attempt");
+              navigate("resultados");
+            });
+          });
+        }
+
+        function renderQuizzesScreen(main) {
+          const topics = Array.from(new Set(state.quizzes.map((q) => (q.topic || "Geral").trim()))).sort();
+          const hasData = state.quizzes.length > 0;
+
+          const filtered = state.quizzes.filter((quiz) => {
+            const qs = getQuestionsForQuiz(quiz.id);
+            const status = qs.length > 0 ? "ready" : "draft";
+            const matchSearch = !state.filters.search.trim() ||
+              quiz.title.toLowerCase().includes(state.filters.search.trim().toLowerCase());
+            const matchTopic = state.filters.topic === "all" || (quiz.topic || "Geral") === state.filters.topic;
+            const matchStatus = state.filters.status === "all" || status === state.filters.status;
+            return matchSearch && matchTopic && matchStatus;
+          });
+
+          let html =
+            '<div class="page-header">' +
+              "<div>" +
+                "<h1>" + escapeHtml(t("quizzesTitle")) + "</h1>" +
+                '<p class="page-subtitle">' + escapeHtml(t("quizzesSubtitle")) + "</p>" +
+              "</div>" +
+              '<button type="button" class="btn btn-primary" id="quizzes-create-btn">' + escapeHtml(t("btnCreateQuiz")) + "</button>" +
+            "</div>";
+
+          if (hasData) {
+            html +=
+              '<section class="card-subtle filter-bar" aria-label="Filtros">' +
+                '<div class="field">' +
+                  '<label class="field-label" for="filter-search">' + escapeHtml(t("searchLabel")) + "</label>" +
+                  '<input class="input" id="filter-search" type="search" placeholder="' + escapeHtml(t("searchPlaceholder")) + '" value="' + escapeHtml(state.filters.search) + '" />' +
+                "</div>" +
+                '<div class="field">' +
+                  '<label class="field-label" for="filter-topic">' + escapeHtml(t("filterTopic")) + "</label>" +
+                  '<select class="select" id="filter-topic">' +
+                    '<option value="all">' + escapeHtml(t("allTopics")) + "</option>" +
+                    topics.map((tp) => '<option value="' + escapeHtml(tp) + '"' + (state.filters.topic === tp ? " selected" : "") + ">" + escapeHtml(tp) + "</option>").join("") +
+                  "</select>" +
+                "</div>" +
+                '<div class="field">' +
+                  '<label class="field-label" for="filter-status">' + escapeHtml(t("filterStatus")) + "</label>" +
+                  '<select class="select" id="filter-status">' +
+                    '<option value="all"' + (state.filters.status === "all" ? " selected" : "") + ">" + escapeHtml(t("allStatuses")) + "</option>" +
+                    '<option value="ready"' + (state.filters.status === "ready" ? " selected" : "") + ">" + escapeHtml(t("statusReady")) + "</option>" +
+                    '<option value="draft"' + (state.filters.status === "draft" ? " selected" : "") + ">" + escapeHtml(t("statusDraft")) + "</option>" +
+                  "</select>" +
+                "</div>" +
+              "</section>";
+          }
+
+          if (!hasData) {
+            html +=
+              '<section class="card stack-md">' +
+                "<h2>" + escapeHtml(t("quizzesEmptyTitle")) + "</h2>" +
+                "<p>" + escapeHtml(t("quizzesEmptyBody")) + "</p>" +
+                '<div class="row-wrap">' +
+                  '<button type="button" class="btn btn-primary" id="empty-create-btn">' + escapeHtml(t("btnCreateQuiz")) + "</button>" +
+                  '<button type="button" class="btn btn-secondary" id="empty-demo-btn">' + escapeHtml(t("btnLoadDemo")) + "</button>" +
+                "</div>" +
+              "</section>";
+          } else if (filtered.length === 0) {
+            html +=
+              '<section class="card stack-md">' +
+                "<h2>" + escapeHtml(t("quizzesNoMatchTitle")) + "</h2>" +
+                "<p>" + escapeHtml(t("quizzesNoMatchBody")) + "</p>" +
+                '<div class="row-wrap">' +
+                  '<button type="button" class="btn btn-secondary" id="clear-filters-btn">' + escapeHtml(t("clearFilters")) + "</button>" +
+                "</div>" +
+              "</section>";
+          } else {
+            html += '<section class="quiz-grid" aria-label="Lista de simulados">';
+            filtered.forEach((quiz) => {
+              const qs = getQuestionsForQuiz(quiz.id);
+              const isReady = qs.length > 0;
+              const durText = quiz.durationMinutes > 0 ? quiz.durationMinutes + " " + t("minutesShort") : t("noLimit");
+
+              html +=
+                '<article class="quiz-card">' +
+                  '<div class="stack-sm">' +
+                    "<h2>" + escapeHtml(quiz.title) + "</h2>" +
+                    (quiz.description ? "<p>" + escapeHtml(quiz.description) + "</p>" : "") +
+                    '<div class="quiz-meta">' +
+                      "<span>" + escapeHtml(quiz.topic || "Geral") + "</span>" +
+                      '<span aria-hidden="true">·</span>' +
+                      "<span>" + qs.length + " " + escapeHtml(qs.length === 1 ? t("questionWord") : t("questionsWord")) + "</span>" +
+                      '<span aria-hidden="true">·</span>' +
+                      "<span>" + escapeHtml(durText) + "</span>" +
+                      '<span aria-hidden="true">·</span>' +
+                      '<span class="status-inline ' + (isReady ? "status-inline--ok" : "status-inline--warn") + '">' +
+                        iconSvg(isReady ? "check" : "warn") +
+                        "<span>" + escapeHtml(isReady ? t("statusReady") : t("statusDraft")) + "</span>" +
+                      "</span>" +
+                    "</div>" +
+                  "</div>" +
+                  '<div class="row-wrap">' +
+                    '<button type="button" class="btn btn-primary btn-sm" data-act="start" data-id="' + escapeHtml(quiz.id) + '">' + escapeHtml(t("btnStart")) + "</button>" +
+                    '<button type="button" class="btn btn-secondary btn-sm" data-act="edit" data-id="' + escapeHtml(quiz.id) + '">' + escapeHtml(t("btnEdit")) + "</button>" +
+                    '<button type="button" class="btn btn-secondary btn-sm" data-act="share" data-id="' + escapeHtml(quiz.id) + '">' + escapeHtml(t("btnShare")) + "</button>" +
+                    '<button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="' + escapeHtml(quiz.id) + '">' + escapeHtml(t("btnDelete")) + "</button>" +
+                  "</div>" +
+                "</article>";
+            });
+            html += "</section>";
+          }
+
+          main.innerHTML = html;
+
+          document.getElementById("quizzes-create-btn").addEventListener("click", () => navigate("criar"));
+          const emptyCreate = document.getElementById("empty-create-btn");
+          if (emptyCreate) emptyCreate.addEventListener("click", () => navigate("criar"));
+          const emptyDemo = document.getElementById("empty-demo-btn");
+          if (emptyDemo) emptyDemo.addEventListener("click", loadDemoQuizzes);
+          const clearBtn = document.getElementById("clear-filters-btn");
+          if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+              state.filters = { search: "", topic: "all", status: "all" };
+              render();
+            });
+          }
+
+          const searchEl = document.getElementById("filter-search");
+          if (searchEl) {
+            searchEl.addEventListener("input", (e) => {
+              state.filters.search = e.target.value;
+              const pos = e.target.selectionStart;
+              render();
+              const restored = document.getElementById("filter-search");
+              if (restored) {
+                restored.focus();
+                if (pos !== null) restored.setSelectionRange(pos, pos);
+              }
+            });
+          }
+          const topicEl = document.getElementById("filter-topic");
+          if (topicEl) {
+            topicEl.addEventListener("change", (e) => {
+              state.filters.topic = e.target.value;
+              render();
+            });
+          }
+          const statusEl = document.getElementById("filter-status");
+          if (statusEl) {
+            statusEl.addEventListener("change", (e) => {
+              state.filters.status = e.target.value;
+              render();
+            });
+          }
+
+          main.querySelectorAll("[data-act]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const id = btn.getAttribute("data-id");
+              const act = btn.getAttribute("data-act");
+              if (act === "start") navigate("realizar", { startQuizId: id });
+              else if (act === "edit") navigate("criar", { editQuizId: id });
+              else if (act === "share") navigate("partilhar", { quizId: id });
+              else if (act === "delete") {
+                const quiz = getQuizById(id);
+                openModal({
+                  title: t("deleteModalTitle"),
+                  body: t("deleteModalBody", { title: quiz ? quiz.title : "" }),
+                  confirmLabel: t("btnDelete"),
+                  danger: true,
+                  onConfirm: () => {
+                    state.quizzes = state.quizzes.filter((q) => q.id !== id);
+                    state.questions = state.questions.filter((q) => q.quizId !== id);
+                    StorageService.write(STORAGE_KEYS.quizzes, state.quizzes);
+                    StorageService.write(STORAGE_KEYS.questions, state.questions);
+                    if (state.shareQuizId === id) state.shareQuizId = null;
+                    announce("Simulado apagado.");
+                    render();
+                  }
+                });
+              }
+            });
+          });
+        }
+
+        function renderEditorScreen(main) {
+          if (!state.editor) initEditor(null);
+          const ed = state.editor;
+
+          let html =
+            '<div class="page-header">' +
+              "<div>" +
+                "<h1>" + escapeHtml(ed.id ? t("editTitle") : t("createTitle")) + "</h1>" +
+                '<p class="page-subtitle">' + escapeHtml(t("createSubtitle")) + "</p>" +
+              "</div>" +
+            "</div>";
+
+          if (ed.errors.length > 0) {
+            html +=
+              '<div class="alert alert-error" role="alert">' +
+                '<span class="alert-icon">' + iconSvg("warn") + "</span>" +
+                '<div class="alert-body">' +
+                  '<div class="alert-title">Corrija os seguintes pontos antes de guardar:</div>' +
+                  '<ul style="margin:6px 0 0 18px;padding:0;">' +
+                    ed.errors.map((e) => "<li>" + escapeHtml(e) + "</li>").join("") +
+                  "</ul>" +
+                "</div>" +
+              "</div>";
+          }
+
+          html +=
+            '<section class="card stack-md" style="margin-bottom:24px;">' +
+              '<div class="field">' +
+                '<label class="field-label" for="ed-title">' + escapeHtml(t("fieldTitle")) + " *</label>" +
+                '<input class="input" id="ed-title" type="text" value="' + escapeHtml(ed.title) + '" required />' +
+              "</div>" +
+              '<div class="field">' +
+                '<label class="field-label" for="ed-desc">' + escapeHtml(t("fieldDesc")) + "</label>" +
+                '<textarea class="textarea" id="ed-desc">' + escapeHtml(ed.description) + "</textarea>" +
+              "</div>" +
+              '<div class="row-wrap" style="align-items:flex-start;">' +
+                '<div class="field" style="flex:1;min-width:220px;">' +
+                  '<label class="field-label" for="ed-topic">' + escapeHtml(t("fieldTopic")) + "</label>" +
+                  '<input class="input" id="ed-topic" type="text" value="' + escapeHtml(ed.topic) + '" placeholder="Ex.: Biologia, Segurança, Direito" />' +
+                "</div>" +
+                '<div class="field" style="flex:1;min-width:220px;">' +
+                  '<label class="field-label" for="ed-duration">' + escapeHtml(t("fieldDuration")) + "</label>" +
+                  '<input class="input" id="ed-duration" type="number" min="0" max="360" value="' + escapeHtml(ed.durationMinutes) + '" />' +
+                  '<span class="field-hint">' + escapeHtml(t("fieldDurationHint")) + " (" + escapeHtml(Number(ed.durationMinutes) === 0 ? t("noLimit") : ed.durationMinutes + " " + t("minutesShort")) + ")</span>" +
+                "</div>" +
+              "</div>" +
+            "</section>";
+
+          // Import / Export box
+          html +=
+            '<section class="card-subtle stack-md" style="margin-bottom:24px;">' +
+              "<h2>" + escapeHtml(t("importTitle")) + "</h2>" +
+              "<p>" + escapeHtml(t("importDoc")) + "</p>" +
+              '<p class="field-hint">' + escapeHtml(t("importXlsxNote")) + "</p>" +
+              (ed.importFeedback
+                ? '<div class="alert ' + (ed.importFeedback.ok ? "alert-success" : "alert-error") + '" role="' + (ed.importFeedback.ok ? "status" : "alert") + '" style="margin-bottom:0;">' +
+                    '<span class="alert-icon">' + iconSvg(ed.importFeedback.ok ? "check" : "warn") + "</span>" +
+                    '<div class="alert-body">' +
+                      (!ed.importFeedback.ok ? '<div class="alert-title">' + escapeHtml(t("csvInvalidTitle")) + "</div>" : "") +
+                      "<div>" + escapeHtml(ed.importFeedback.message) + "</div>" +
+                    "</div>" +
+                  "</div>"
+                : "") +
+              '<div class="row-wrap">' +
+                '<div class="field">' +
+                  '<label class="field-label" for="ed-import-file">' + escapeHtml(t("importInputLabel")) + "</label>" +
+                  '<input class="input" id="ed-import-file" type="file" accept=".csv,.xlsx,text/csv" />' +
+                "</div>" +
+                '<button type="button" class="btn btn-secondary" id="ed-download-tpl">' + escapeHtml(t("btnDownloadTemplate")) + "</button>" +
+                (ed.questions.length > 0 ? '<button type="button" class="btn btn-secondary" id="ed-export-csv">' + escapeHtml(t("btnExportCsv")) + "</button>" : "") +
+              "</div>" +
+            "</section>";
+
+          // Questions list
+          html += '<section class="stack-md"><h2>' + escapeHtml(t("questionsHeading")) + " (" + ed.questions.length + ")</h2>";
+
+          ed.questions.forEach((q, qIdx) => {
+            html +=
+              '<article class="question-editor-card stack-md" data-q-index="' + qIdx + '">' +
+                '<div class="row-wrap" style="justify-content:space-between;">' +
+                  "<h3>" + escapeHtml(t("questionWord").charAt(0).toUpperCase() + t("questionWord").slice(1)) + " " + (qIdx + 1) + "</h3>" +
+                  '<div class="row-wrap">' +
+                    '<button type="button" class="btn btn-secondary btn-sm" data-q-act="up" data-idx="' + qIdx + '"' + (qIdx === 0 ? " disabled" : "") + ">" + escapeHtml(t("qMoveUp")) + "</button>" +
+                    '<button type="button" class="btn btn-secondary btn-sm" data-q-act="down" data-idx="' + qIdx + '"' + (qIdx === ed.questions.length - 1 ? " disabled" : "") + ">" + escapeHtml(t("qMoveDown")) + "</button>" +
+                    '<button type="button" class="btn btn-danger btn-sm" data-q-act="remove" data-idx="' + qIdx + '">' + escapeHtml(t("qRemove")) + "</button>" +
+                  "</div>" +
+                "</div>" +
+                '<div class="field">' +
+                  '<label class="field-label" for="q-type-' + qIdx + '">' + escapeHtml(t("qTypeLabel")) + "</label>" +
+                  '<select class="select" id="q-type-' + qIdx + '" data-q-field="type" data-idx="' + qIdx + '">' +
+                    '<option value="multiple_choice"' + (q.type === "multiple_choice" ? " selected" : "") + ">" + escapeHtml(t("qTypeMc")) + "</option>" +
+                    '<option value="true_false"' + (q.type === "true_false" ? " selected" : "") + ">" + escapeHtml(t("qTypeTf")) + "</option>" +
+                  "</select>" +
+                "</div>" +
+                '<div class="field">' +
+                  '<label class="field-label" for="q-prompt-' + qIdx + '">' + escapeHtml(t("qPromptLabel")) + " *</label>" +
+                  '<textarea class="textarea" id="q-prompt-' + qIdx + '" data-q-field="prompt" data-idx="' + qIdx + '">' + escapeHtml(q.prompt) + "</textarea>" +
+                "</div>";
+
+            if (q.type === "true_false") {
+              html +=
+                '<fieldset style="border:none;padding:0;margin:0;" class="stack-sm">' +
+                  '<legend class="field-label">' + escapeHtml(t("qOptionsLabel")) + "</legend>" +
+                  [t("trueLabel"), t("falseLabel")].map((label, optIdx) => {
+                    const isCorr = q.correctIndex === optIdx;
+                    return (
+                      '<div class="option-edit-row' + (isCorr ? " is-correct" : "") + '">' +
+                        '<label class="correct-radio-label" style="flex:1;">' +
+                          '<input type="radio" name="q-correct-' + qIdx + '" value="' + optIdx + '" data-q-correct="' + qIdx + '"' + (isCorr ? " checked" : "") + " />" +
+                          "<span>" + escapeHtml(label) + "</span>" +
+                        "</label>" +
+                        (isCorr ? '<span class="status-inline status-inline--ok">' + iconSvg("check") + "<span>" + escapeHtml(t("qCorrectMarked")) + "</span></span>" : "") +
+                      "</div>"
+                    );
+                  }).join("") +
+                "</fieldset>";
+            } else {
+              html +=
+                '<fieldset style="border:none;padding:0;margin:0;" class="stack-sm">' +
+                  '<legend class="field-label">' + escapeHtml(t("qOptionsLabel")) + "</legend>" +
+                  q.options.map((opt, optIdx) => {
+                    const isCorr = q.correctIndex === optIdx;
+                    return (
+                      '<div class="option-edit-row' + (isCorr ? " is-correct" : "") + '" style="flex-wrap:wrap;">' +
+                        '<label class="correct-radio-label">' +
+                          '<input type="radio" name="q-correct-' + qIdx + '" value="' + optIdx + '" data-q-correct="' + qIdx + '"' + (isCorr ? " checked" : "") + " />" +
+                          "<span>" + (isCorr ? t("qCorrectMarked") : t("qSetCorrect")) + "</span>" +
+                        "</label>" +
+                        '<label class="sr-only" for="q-' + qIdx + "-opt-" + optIdx + '">Opção ' + (optIdx + 1) + "</label>" +
+                        '<input class="input" style="flex:1;min-width:180px;" id="q-' + qIdx + "-opt-" + optIdx + '" type="text" data-q-opt="' + qIdx + ":" + optIdx + '" value="' + escapeHtml(opt) + '" placeholder="Texto da opção ' + (optIdx + 1) + '" />' +
+                        (q.options.length > 2
+                          ? '<button type="button" class="btn btn-secondary btn-sm" data-q-rem-opt="' + qIdx + ":" + optIdx + '">' + escapeHtml(t("qRemoveOption")) + "</button>"
+                          : "") +
+                      "</div>"
+                    );
+                  }).join("") +
+                  (q.options.length < 6
+                    ? '<div><button type="button" class="btn btn-secondary btn-sm" data-q-add-opt="' + qIdx + '">' + escapeHtml(t("qAddOption")) + "</button></div>"
+                    : "") +
+                "</fieldset>";
+            }
+
+            html +=
+              '<div class="field">' +
+                '<label class="field-label" for="q-exp-' + qIdx + '">' + escapeHtml(t("qExplanationLabel")) + "</label>" +
+                '<input class="input" id="q-exp-' + qIdx + '" type="text" data-q-field="explanation" data-idx="' + qIdx + '" value="' + escapeHtml(q.explanation) + '" />' +
+              "</div>" +
+              "</article>";
+          });
+
+          html +=
+            '<div class="row-wrap" style="justify-content:space-between;margin-top:8px;">' +
+              '<button type="button" class="btn btn-secondary" id="ed-add-q-btn">' + escapeHtml(t("btnAddQuestion")) + "</button>" +
+              '<div class="row-wrap">' +
+                '<button type="button" class="btn btn-secondary" id="ed-cancel-btn">' + escapeHtml(t("btnCancel")) + "</button>" +
+                '<button type="button" class="btn btn-primary" id="ed-save-btn">' + escapeHtml(t("btnSaveQuiz")) + "</button>" +
+              "</div>" +
+            "</div>" +
+            "</section>";
+
+          main.innerHTML = html;
+
+          document.getElementById("ed-title").addEventListener("input", (e) => { ed.title = e.target.value; });
+          document.getElementById("ed-desc").addEventListener("input", (e) => { ed.description = e.target.value; });
+          document.getElementById("ed-topic").addEventListener("input", (e) => { ed.topic = e.target.value; });
+          document.getElementById("ed-duration").addEventListener("input", (e) => { ed.durationMinutes = e.target.value; });
+
+          document.getElementById("ed-download-tpl").addEventListener("click", CsvModule.downloadTemplate);
+          const expBtn = document.getElementById("ed-export-csv");
+          if (expBtn) expBtn.addEventListener("click", () => CsvModule.exportQuizQuestions(ed.title, ed.questions));
+
+          document.getElementById("ed-import-file").addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const name = file.name.toLowerCase();
+            if (name.endsWith(".csv") || file.type.includes("csv") || file.type === "text/plain") {
+              const reader = new FileReader();
+              reader.onload = () => {
+                const rows = CsvModule.parseRows(String(reader.result || ""));
+                const res = CsvModule.parseQuestionsFromGrid(rows);
+                if (!res.ok) {
+                  ed.importFeedback = { ok: false, message: res.error };
+                  announce(res.error, true);
+                } else {
+                  ed.questions = [...ed.questions.filter((q) => q.prompt.trim() !== ""), ...res.questions];
+                  ed.importFeedback = { ok: true, message: t("csvSuccessMsg", { count: res.questions.length }) };
+                  announce(ed.importFeedback.message);
+                }
+                render();
+              };
+              reader.onerror = () => {
+                ed.importFeedback = { ok: false, message: "Não foi possível ler o ficheiro CSV selecionado." };
+                render();
+              };
+              reader.readAsText(file, "UTF-8");
+            } else if (name.endsWith(".xlsx")) {
+              const handleXlsx = () => {
+                try {
+                  const reader = new FileReader();
+                  reader.onload = (ev) => {
+                    try {
+                      const data = new Uint8Array(ev.target.result);
+                      const wb = window.XLSX.read(data, { type: "array" });
+                      const firstSheet = wb.SheetNames[0];
+                      const grid = window.XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { header: 1, defval: "" });
+                      const cleanGrid = grid.map((r) => r.map((c) => String(c || "").trim())).filter((r) => r.some(Boolean));
+                      const res = CsvModule.parseQuestionsFromGrid(cleanGrid);
+                      if (!res.ok) {
+                        ed.importFeedback = { ok: false, message: res.error };
+                      } else {
+                        ed.questions = [...ed.questions.filter((q) => q.prompt.trim() !== ""), ...res.questions];
+                        ed.importFeedback = { ok: true, message: t("csvSuccessMsg", { count: res.questions.length }) };
+                      }
+                    } catch (_) {
+                      ed.importFeedback = { ok: false, message: "O ficheiro .xlsx não pôde ser interpretado. Confirme o formato e os cabeçalhos." };
+                    }
+                    render();
+                  };
+                  reader.readAsArrayBuffer(file);
+                } catch (_) {
+                  ed.importFeedback = { ok: false, message: "Erro ao abrir o ficheiro .xlsx." };
+                  render();
+                }
+              };
+              if (window.XLSX) {
+                handleXlsx();
+              } else {
+                const script = document.createElement("script");
+                script.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+                script.onload = handleXlsx;
+                script.onerror = () => {
+                  ed.importFeedback = {
+                    ok: false,
+                    message: "Não foi possível carregar a biblioteca externa SheetJS para ler .xlsx (sem internet ou bloqueado). Exporte a folha para CSV e importe localmente."
+                  };
+                  render();
+                };
+                document.head.appendChild(script);
+              }
+            } else {
+              ed.importFeedback = { ok: false, message: "Formato de ficheiro não suportado. Selecione um ficheiro .csv válido." };
+              render();
+            }
+          });
+
+          main.querySelectorAll("[data-q-field]").forEach((el) => {
+            const idx = Number(el.getAttribute("data-idx"));
+            const field = el.getAttribute("data-q-field");
+            if (field === "type") {
+              el.addEventListener("change", (e) => {
+                const newType = e.target.value;
+                ed.questions[idx].type = newType;
+                if (newType === "true_false") {
+                  ed.questions[idx].options = [t("trueLabel"), t("falseLabel")];
+                  ed.questions[idx].correctIndex = 0;
+                } else {
+                  ed.questions[idx].options = ["", ""];
+                  ed.questions[idx].correctIndex = 0;
+                }
+                render();
+              });
+            } else {
+              el.addEventListener("input", (e) => {
+                ed.questions[idx][field] = e.target.value;
+              });
+            }
+          });
+
+          main.querySelectorAll("[data-q-correct]").forEach((radio) => {
+            radio.addEventListener("change", (e) => {
+              const qIdx = Number(radio.getAttribute("data-q-correct"));
+              ed.questions[qIdx].correctIndex = Number(e.target.value);
+              render();
+            });
+          });
+
+          main.querySelectorAll("[data-q-opt]").forEach((inp) => {
+            inp.addEventListener("input", (e) => {
+              const parts = inp.getAttribute("data-q-opt").split(":");
+              ed.questions[Number(parts[0])].options[Number(parts[1])] = e.target.value;
+            });
+          });
+
+          main.querySelectorAll("[data-q-add-opt]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const qIdx = Number(btn.getAttribute("data-q-add-opt"));
+              if (ed.questions[qIdx].options.length < 6) {
+                ed.questions[qIdx].options.push("");
+                render();
+              }
+            });
+          });
+
+          main.querySelectorAll("[data-q-rem-opt]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const parts = btn.getAttribute("data-q-rem-opt").split(":");
+              const qIdx = Number(parts[0]);
+              const oIdx = Number(parts[1]);
+              const q = ed.questions[qIdx];
+              if (q.options.length > 2) {
+                q.options.splice(oIdx, 1);
+                if (q.correctIndex >= q.options.length) q.correctIndex = 0;
+                render();
+              }
+            });
+          });
+
+          main.querySelectorAll("[data-q-act]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const idx = Number(btn.getAttribute("data-idx"));
+              const act = btn.getAttribute("data-q-act");
+              if (act === "up" && idx > 0) {
+                const tmp = ed.questions[idx - 1];
+                ed.questions[idx - 1] = ed.questions[idx];
+                ed.questions[idx] = tmp;
+              } else if (act === "down" && idx < ed.questions.length - 1) {
+                const tmp = ed.questions[idx + 1];
+                ed.questions[idx + 1] = ed.questions[idx];
+                ed.questions[idx] = tmp;
+              } else if (act === "remove") {
+                ed.questions.splice(idx, 1);
+              }
+              render();
+            });
+          });
+
+          document.getElementById("ed-add-q-btn").addEventListener("click", () => {
+            ed.questions.push({
+              id: uid("q"),
+              type: "multiple_choice",
+              prompt: "",
+              options: ["", ""],
+              correctIndex: 0,
+              explanation: ""
+            });
+            render();
+          });
+          document.getElementById("ed-cancel-btn").addEventListener("click", () => navigate("simulados"));
+          document.getElementById("ed-save-btn").addEventListener("click", saveEditorQuiz);
+        }
+
+        function renderRunnerScreen(main) {
+          const run = state.runner;
+          if (!run) {
+            navigate("simulados");
+            return;
+          }
+
+          if (run.questions.length === 0) {
+            main.innerHTML =
+              '<div class="page-header"><h1>' + escapeHtml(run.quizTitle || t("runnerEmptyTitle")) + "</h1></div>" +
+              '<section class="card stack-md">' +
+                '<div class="alert alert-warning" role="alert" style="margin-bottom:0;">' +
+                  '<span class="alert-icon">' + iconSvg("warn") + "</span>" +
+                  '<div class="alert-body">' +
+                    '<div class="alert-title">' + escapeHtml(t("runnerEmptyTitle")) + "</div>" +
+                    "<div>" + escapeHtml(t("runnerEmptyBody")) + "</div>" +
+                  "</div>" +
+                "</div>" +
+                '<div class="row-wrap">' +
+                  '<button type="button" class="btn btn-primary" id="run-edit-btn">' + escapeHtml(t("btnEdit")) + "</button>" +
+                  '<button type="button" class="btn btn-secondary" id="run-back-btn">' + escapeHtml(t("btnBackToQuizzes")) + "</button>" +
+                "</div>" +
+              "</section>";
+            document.getElementById("run-edit-btn").addEventListener("click", () => navigate("criar", { editQuizId: run.quizId }));
+            document.getElementById("run-back-btn").addEventListener("click", () => navigate("simulados"));
+            return;
+          }
+
+          const total = run.questions.length;
+          const idx = run.currentIndex;
+          const q = run.questions[idx];
+          const selected = run.answers[idx];
+          const pct = Math.round(((idx + 1) / total) * 100);
+          const threshold = run.totalSeconds <= 60 ? 20 : 60;
+          const isUrgent = run.hasDuration && run.remainingSeconds <= threshold;
+
+          let html =
+            '<div class="page-header">' +
+              "<div>" +
+                "<h1>" + escapeHtml(run.quizTitle) + "</h1>" +
+                '<p class="page-subtitle">' + escapeHtml(t("runnerProgress", { current: idx + 1, total })) + "</p>" +
+              "</div>" +
+              (run.hasDuration
+                ? '<div class="timer-box' + (isUrgent ? " is-urgent" : "") + '" aria-live="off">' +
+                    iconSvg("clock") +
+                    "<span>" + escapeHtml(t("runnerTimeLeft")) + "</span>" +
+                    '<span id="runner-timer-value">' + formatSeconds(run.remainingSeconds) + "</span>" +
+                  "</div>"
+                : '<div class="timer-box">' + iconSvg("clock") + "<span>" + escapeHtml(t("noLimit")) + "</span></div>") +
+            "</div>";
+
+          if (isUrgent) {
+            html +=
+              '<div class="alert alert-warning" role="alert">' +
+                '<span class="alert-icon">' + iconSvg("warn") + "</span>" +
+                '<div class="alert-body">' + escapeHtml(t("runnerTimeAlmostUp")) + "</div>" +
+              "</div>";
+          }
+
+          html +=
+            '<div class="stack-sm" style="margin-bottom:20px;">' +
+              '<div class="progress-track" role="progressbar" aria-label="Progresso no simulado" aria-valuemin="1" aria-valuemax="' + total + '" aria-valuenow="' + (idx + 1) + '">' +
+                '<div class="progress-fill" style="width:' + pct + '%;"></div>' +
+              "</div>" +
+            "</div>" +
+            '<div class="runner-layout">' +
+              '<section class="card stack-md">' +
+                '<div class="quiz-meta">' +
+                  (selected !== null
+                    ? '<span class="status-inline status-inline--ok">' + iconSvg("check") + "<span>" + escapeHtml(t("runnerAnsweredState")) + "</span></span>"
+                    : '<span class="status-inline status-inline--warn">' + iconSvg("info") + "<span>" + escapeHtml(t("runnerUnansweredState")) + "</span></span>") +
+                "</div>" +
+                '<fieldset style="border:none;padding:0;margin:0;" class="stack-md">' +
+                  '<legend style="font-family:var(--font-serif);font-size:1.3rem;font-weight:700;margin-bottom:14px;">' +
+                    escapeHtml((idx + 1) + ". " + q.prompt) +
+                  "</legend>" +
+                  '<div class="stack-sm">' +
+                    q.options.map((opt, optIdx) => {
+                      const isSel = selected === optIdx;
+                      const keyLabel = q.type === "true_false" ? (optIdx === 0 ? "V" : "F") : String.fromCharCode(65 + optIdx);
+                      return (
+                        '<label class="option-choice' + (isSel ? " is-selected" : "") + '">' +
+                          '<input type="radio" name="runner-answer" value="' + optIdx + '"' + (isSel ? " checked" : "") + " />" +
+                          '<span class="option-key" aria-hidden="true">' + escapeHtml(keyLabel) + "</span>" +
+                          "<span>" + escapeHtml(opt) + "</span>" +
+                        "</label>"
+                      );
+                    }).join("") +
+                  "</div>" +
+                "</fieldset>" +
+                '<div class="row-wrap" style="justify-content:space-between;margin-top:8px;">' +
+                  '<button type="button" class="btn btn-secondary" id="run-prev-btn"' + (idx === 0 ? " disabled" : "") + ">" + escapeHtml(t("runnerPrev")) + "</button>" +
+                  '<div class="row-wrap">' +
+                    (idx < total - 1
+                      ? '<button type="button" class="btn btn-secondary" id="run-next-btn">' + escapeHtml(t("runnerNext")) + "</button>"
+                      : "") +
+                    '<button type="button" class="btn btn-primary" id="run-finish-btn">' + escapeHtml(t("runnerFinish")) + "</button>" +
+                  "</div>" +
+                "</div>" +
+              "</section>" +
+              '<aside class="card stack-md" aria-label="' + escapeHtml(t("runnerMapTitle")) + '">' +
+                "<h2>" + escapeHtml(t("runnerMapTitle")) + "</h2>" +
+                '<div class="q-map-grid">' +
+                  run.questions.map((_, mIdx) => {
+                    const ans = run.answers[mIdx] !== null;
+                    const cur = mIdx === idx;
+                    const cls = "q-map-btn" + (cur ? " is-current" : ans ? " is-answered" : "");
+                    const statusTxt = ans ? t("runnerMapAnswered") : t("runnerMapUnanswered");
+                    return (
+                      '<button type="button" class="' + cls + '" data-jump="' + mIdx + '" aria-label="Pergunta ' + (mIdx + 1) + " (" + escapeHtml(statusTxt) + ')"' + (cur ? ' aria-current="step"' : "") + ">" +
+                        "<span>" + (mIdx + 1) + "</span>" +
+                        (ans ? '<span aria-hidden="true">✓</span>' : "") +
+                      "</button>"
+                    );
+                  }).join("") +
+                "</div>" +
+                '<div class="quiz-meta">' +
+                  "<span>✓ " + run.answers.filter((a) => a !== null).length + " " + escapeHtml(t("runnerMapAnswered")) + "</span>" +
+                  '<span aria-hidden="true">·</span>' +
+                  "<span>" + run.answers.filter((a) => a === null).length + " " + escapeHtml(t("runnerMapUnanswered")) + "</span>" +
+                "</div>" +
+              "</aside>" +
+            "</div>";
+
+          main.innerHTML = html;
+
+          main.querySelectorAll('input[name="runner-answer"]').forEach((radio) => {
+            radio.addEventListener("change", (e) => {
+              run.answers[idx] = Number(e.target.value);
+              render();
+              // Keep focus on the selected radio for seamless keyboard navigation
+              const checked = main.querySelector('input[name="runner-answer"]:checked');
+              if (checked) checked.focus();
+            });
+          });
+
+          const prevBtn = document.getElementById("run-prev-btn");
+          if (prevBtn) prevBtn.addEventListener("click", () => { run.currentIndex = Math.max(0, idx - 1); render(); });
+          const nextBtn = document.getElementById("run-next-btn");
+          if (nextBtn) nextBtn.addEventListener("click", () => { run.currentIndex = Math.min(total - 1, idx + 1); render(); });
+
+          main.querySelectorAll("[data-jump]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              run.currentIndex = Number(btn.getAttribute("data-jump"));
+              render();
+            });
+          });
+
+          document.getElementById("run-finish-btn").addEventListener("click", () => {
+            const missingNums = [];
+            run.answers.forEach((a, i) => {
+              if (a === null) missingNums.push(i + 1);
+            });
+            const body = missingNums.length > 0
+              ? t("submitModalMissing", { missing: missingNums.length, list: missingNums.join(", ") })
+              : t("submitModalAllDone", { total });
+            openModal({
+              title: t("submitModalTitle"),
+              body,
+              cancelLabel: t("submitModalReturn"),
+              confirmLabel: t("submitModalConfirm"),
+              onConfirm: () => submitQuizAttempt(false)
+            });
+          });
+        }
+
+        function renderResultsScreen(main) {
+          const att = state.attempts.find((a) => a.id === state.lastAttemptId) || state.attempts[0] || null;
+          if (!att) {
+            navigate("simulados");
+            return;
+          }
+
+          let html =
+            '<div class="page-header">' +
+              "<div>" +
+                "<h1>" + escapeHtml(t("resultsTitle")) + " — " + escapeHtml(att.quizTitle) + "</h1>" +
+                '<p class="page-subtitle">' + escapeHtml(new Date(att.submittedAt).toLocaleString(state.preferences.language || "pt-PT")) + "</p>" +
+              "</div>" +
+              '<div class="row-wrap no-print">' +
+                '<button type="button" class="btn btn-secondary" id="res-print-btn">' + iconSvg("print") + "<span>" + escapeHtml(t("btnPrint")) + "</span></button>" +
+                '<button type="button" class="btn btn-secondary" id="res-back-btn">' + escapeHtml(t("btnBackToQuizzes")) + "</button>" +
+                '<button type="button" class="btn btn-primary" id="res-retry-btn">' + escapeHtml(t("btnRetry")) + "</button>" +
+              "</div>" +
+            "</div>";
+
+          if (att.timedOut) {
+            html +=
+              '<div class="alert alert-warning" role="status">' +
+                '<span class="alert-icon">' + iconSvg("clock") + "</span>" +
+                '<div class="alert-body">' +
+                  '<div class="alert-title">' + escapeHtml(t("resultsTimeoutBanner")) + "</div>" +
+                  "<div>" + escapeHtml(t("resultsTimeoutDesc")) + "</div>" +
+                "</div>" +
+              "</div>";
+          } else {
+            html +=
+              '<div class="alert alert-success" role="status">' +
+                '<span class="alert-icon">' + iconSvg("check") + "</span>" +
+                '<div class="alert-body">' +
+                  '<div class="alert-title">' + escapeHtml(t("resultsCompletedBanner")) + "</div>" +
+                  "<div>" + escapeHtml(t("resultsCompletedDesc")) + "</div>" +
+                "</div>" +
+              "</div>";
+          }
+
+          html +=
+            '<section class="grid-metrics" aria-label="Resumo dos resultados">' +
+              '<div class="metric-box"><div class="metric-label">' + escapeHtml(t("scoreLabel")) + '</div><div class="metric-value">' + att.score + " / " + att.total + "</div></div>" +
+              '<div class="metric-box"><div class="metric-label">' + escapeHtml(t("percentLabel")) + '</div><div class="metric-value">' + att.percentage + "%</div></div>" +
+              '<div class="metric-box"><div class="metric-label">' + escapeHtml(t("correctCountLabel")) + '</div><div class="metric-value">' + att.score + "</div></div>" +
+              '<div class="metric-box"><div class="metric-label">' + escapeHtml(t("elapsedLabel")) + '</div><div class="metric-value">' + formatSeconds(att.elapsedSeconds) + "</div></div>" +
+            "</section>" +
+            '<section class="stack-md"><h2>' + escapeHtml(t("reviewHeading")) + "</h2>";
+
+          att.items.forEach((item, idx) => {
+            const isUnans = item.givenIndex === null || item.givenIndex === undefined;
+            const statusText = item.isCorrect ? t("statusCorrect") : isUnans ? t("statusUnanswered") : t("statusIncorrect");
+            const statusIcon = item.isCorrect ? iconSvg("check") : isUnans ? iconSvg("info") : iconSvg("x");
+            const statusClass = item.isCorrect ? "status-inline--ok" : isUnans ? "status-inline--warn" : "status-inline--err";
+            const cardClass = "review-card stack-sm " + (item.isCorrect ? "is-correct" : "is-incorrect");
+            const givenText = isUnans ? t("noAnswerGiven") : (item.options[item.givenIndex] || t("noAnswerGiven"));
+            const correctText = item.options[item.correctIndex] || "";
+
+            html +=
+              '<article class="' + cardClass + '">' +
+                '<div class="row-wrap" style="justify-content:space-between;">' +
+                  "<h3>" + (idx + 1) + ". " + escapeHtml(item.prompt) + "</h3>" +
+                  '<span class="status-inline ' + statusClass + '">' + statusIcon + "<span>" + escapeHtml(statusText) + "</span></span>" +
+                "</div>" +
+                "<p><strong>" + escapeHtml(t("yourAnswerLabel")) + "</strong> " + escapeHtml(givenText) + "</p>" +
+                "<p><strong>" + escapeHtml(t("correctAnswerLabel")) + "</strong> " + escapeHtml(correctText) + "</p>" +
+                (item.explanation ? '<p class="card-subtle" style="margin:0;"><strong>' + escapeHtml(t("explanationLabel")) + "</strong> " + escapeHtml(item.explanation) + "</p>" : "") +
+              "</article>";
+          });
+
+          html += "</section>";
+          main.innerHTML = html;
+
+          document.getElementById("res-print-btn").addEventListener("click", () => window.print());
+          document.getElementById("res-back-btn").addEventListener("click", () => navigate("simulados"));
+          document.getElementById("res-retry-btn").addEventListener("click", () => navigate("realizar", { startQuizId: att.quizId }));
+        }
+
+        function renderShareScreen(main) {
+          const selectedQuiz = state.shareQuizId ? getQuizById(state.shareQuizId) : null;
+          const selectedQs = selectedQuiz ? getQuestionsForQuiz(selectedQuiz.id) : [];
+          const isShareReady = Boolean(selectedQuiz && selectedQs.length > 0);
+          const durText = selectedQuiz
+            ? (selectedQuiz.durationMinutes > 0 ? selectedQuiz.durationMinutes + " " + t("minutesShort") : t("noLimit"))
+            : "";
+
+          let html =
+            '<div class="page-header">' +
+              "<div>" +
+                "<h1>" + escapeHtml(isShareReady ? t("shareTitle") + " — " + selectedQuiz.title : t("shareTitle")) + "</h1>" +
+                '<p class="page-subtitle">' + escapeHtml(t("shareSubtitle")) + "</p>" +
+              "</div>" +
+              '<button type="button" class="btn btn-secondary" id="share-back-quizzes-btn">' + escapeHtml(t("btnBackToQuizzes")) + "</button>" +
+            "</div>" +
+            '<div class="alert alert-info" role="note">' +
+              '<span class="alert-icon">' + iconSvg("info") + "</span>" +
+              '<div class="alert-body">' +
+                '<div class="alert-title">' + escapeHtml(t("shareHostingTitle")) + "</div>" +
+                "<div>" + escapeHtml(isLocalEnvironment() ? t("shareHostingLocal") : t("shareHostingHosted")) + "</div>" +
+              "</div>" +
+            "</div>";
+
+          if (!isShareReady) {
+            html +=
+              '<section class="card stack-md">' +
+                "<h2>" + escapeHtml(t("shareUnavailableTitle")) + "</h2>" +
+                "<p>" + escapeHtml(t("shareUnavailableBody")) + "</p>" +
+                '<div class="row-wrap">' +
+                  '<button type="button" class="btn btn-primary" id="share-list-btn">' + escapeHtml(t("btnViewQuizzes")) + "</button>" +
+                  '<button type="button" class="btn btn-secondary" id="share-create-btn">' + escapeHtml(t("btnCreateQuiz")) + "</button>" +
+                "</div>" +
+              "</section>";
+            main.innerHTML = html;
+            document.getElementById("share-back-quizzes-btn").addEventListener("click", () => navigate("simulados"));
+            document.getElementById("share-create-btn").addEventListener("click", () => navigate("criar"));
+            document.getElementById("share-list-btn").addEventListener("click", () => navigate("simulados"));
+            return;
+          }
+
+          const shareUrl = getShareUrlForQuiz(selectedQuiz.id);
+          const qrSvg = QRCodeGen.toSvg(shareUrl, t("shareQrAlt", { url: shareUrl }));
+
+          html +=
+            '<section class="card share-grid">' +
+              '<div class="qr-frame">' +
+                "<h2>" + escapeHtml(t("shareQrTitle")) + "</h2>" +
+                (qrSvg || "<p>Endereço demasiado longo para código QR compacto. Utilize o campo URL ao lado.</p>") +
+                '<div class="field-hint" style="word-break:break-all;">' +
+                  "<strong>" + escapeHtml(t("shareQrTextFallback")) + "</strong><br />" +
+                  '<span class="input-mono">' + escapeHtml(shareUrl) + "</span>" +
+                "</div>" +
+              "</div>" +
+              '<div class="stack-md">' +
+                '<div class="stack-sm">' +
+                  "<h2>" + escapeHtml(selectedQuiz.title) + "</h2>" +
+                  (selectedQuiz.description ? "<p style=\"margin:0;\">" + escapeHtml(selectedQuiz.description) + "</p>" : "") +
+                  '<div class="quiz-meta">' +
+                    "<span>" + escapeHtml(selectedQuiz.topic || "Geral") + "</span>" +
+                    '<span aria-hidden="true">·</span>' +
+                    "<span>" + selectedQs.length + " " + escapeHtml(selectedQs.length === 1 ? t("questionWord") : t("questionsWord")) + "</span>" +
+                    '<span aria-hidden="true">·</span>' +
+                    "<span>" + escapeHtml(durText) + "</span>" +
+                  "</div>" +
+                "</div>" +
+                '<div class="field">' +
+                  '<label class="field-label" for="share-url-input">' + escapeHtml(t("shareUrlLabel")) + "</label>" +
+                  '<input class="input input-mono" id="share-url-input" type="text" readonly value="' + escapeHtml(shareUrl) + '" />' +
+                "</div>" +
+                (state.shareFeedback
+                  ? '<div class="alert alert-success" role="status" style="margin-bottom:0;"><span class="alert-icon">' + iconSvg("check") + '</span><div class="alert-body">' + escapeHtml(state.shareFeedback) + "</div></div>"
+                  : "") +
+                '<div class="row-wrap">' +
+                  '<button type="button" class="btn btn-secondary" id="copy-url-btn">' + iconSvg("copy") + "<span>" + escapeHtml(t("btnCopyUrl")) + "</span></button>" +
+                  '<button type="button" class="btn btn-secondary" id="copy-link-btn">' + iconSvg("share") + "<span>" + escapeHtml(t("btnCopyLink")) + "</span></button>" +
+                  '<button type="button" class="btn btn-primary" id="open-shared-btn">' + escapeHtml(t("btnOpenShared")) + "</button>" +
+                "</div>" +
+              "</div>" +
+            "</section>";
+
+          main.innerHTML = html;
+
+          document.getElementById("share-back-quizzes-btn").addEventListener("click", () => navigate("simulados"));
+
+          const urlInput = document.getElementById("share-url-input");
+          urlInput.addEventListener("click", () => urlInput.select());
+
+          const doCopy = () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareUrl).then(() => {
+                state.shareFeedback = t("linkCopiedMsg");
+                announce(t("linkCopiedMsg"));
+                render();
+              }).catch(() => {
+                urlInput.select();
+                state.shareFeedback = t("linkCopyFallbackMsg");
+                render();
+              });
+            } else {
+              urlInput.select();
+              try {
+                document.execCommand("copy");
+                state.shareFeedback = t("linkCopiedMsg");
+                announce(t("linkCopiedMsg"));
+              } catch (_) {
+                state.shareFeedback = t("linkCopyFallbackMsg");
+              }
+              render();
+            }
+          };
+
+          document.getElementById("copy-url-btn").addEventListener("click", doCopy);
+          document.getElementById("copy-link-btn").addEventListener("click", doCopy);
+          document.getElementById("open-shared-btn").addEventListener("click", () => {
+            navigate("realizar", { startQuizId: selectedQuiz.id });
+          });
+        }
+
+        function renderA11yScreen(main) {
+          const prefs = state.preferences;
+          const scales = [
+            { val: "1", label: t("a11yFontLevels")[0] },
+            { val: "1.15", label: t("a11yFontLevels")[1] },
+            { val: "1.3", label: t("a11yFontLevels")[2] },
+            { val: "1.5", label: t("a11yFontLevels")[3] }
+          ];
+
+          let html =
+            '<div class="page-header">' +
+              "<div>" +
+                "<h1>" + escapeHtml(t("a11yTitle")) + "</h1>" +
+                '<p class="page-subtitle">' + escapeHtml(t("a11ySubtitle")) + "</p>" +
+              "</div>" +
+              '<button type="button" class="btn btn-secondary" id="a11y-reset-btn">' + escapeHtml(t("btnResetPrefs")) + "</button>" +
+            "</div>";
+
+          if (state.a11yNotice) {
+            html +=
+              '<div class="alert alert-success" role="status">' +
+                '<span class="alert-icon">' + iconSvg("check") + "</span>" +
+                '<div class="alert-body">' + escapeHtml(state.a11yNotice) + "</div>" +
+              "</div>";
+          }
+
+          html +=
+            '<section class="card stack-md" style="margin-bottom:24px;">' +
+              "<h2>" + escapeHtml(t("a11yFontLabel")) + "</h2>" +
+              '<div class="scale-group" role="group" aria-label="' + escapeHtml(t("a11yFontLabel")) + '">' +
+                scales.map((s) =>
+                  '<button type="button" class="scale-btn" data-scale="' + s.val + '" aria-pressed="' + String(prefs.fontScale === s.val) + '">' + escapeHtml(s.label) + "</button>"
+                ).join("") +
+              "</div>" +
+              '<div class="card-subtle stack-sm">' +
+                '<div class="field-label">' + escapeHtml(t("a11yPreviewTitle")) + "</div>" +
+                "<h3>" + escapeHtml(t("a11yPreviewHeading")) + "</h3>" +
+                "<p style=\"margin:0;\">" + escapeHtml(t("a11yPreviewBody")) + "</p>" +
+              "</div>" +
+            "</section>" +
+            '<section class="card">' +
+              renderSwitchRow("highContrast", t("a11yContrastLabel"), t("a11yContrastDesc"), prefs.highContrast) +
+              renderSwitchRow("screenReaderOpt", t("a11ySrLabel"), t("a11ySrDesc"), prefs.screenReaderOpt) +
+              renderSwitchRow("reduceMotion", t("a11yMotionLabel"), t("a11yMotionDesc"), prefs.reduceMotion) +
+              renderSwitchRow("keyboardHints", t("a11yKbdLabel"), t("a11yKbdDesc"), prefs.keyboardHints) +
+            "</section>" +
+            '<section class="card stack-sm" style="margin-top:24px;">' +
+              "<h2>" + escapeHtml(t("a11yKbdTableTitle")) + "</h2>" +
+              '<ul style="margin:0;padding-left:20px;">' +
+                '<li><span class="kbd">Tab</span> / <span class="kbd">Shift+Tab</span> — Navegar entre controlos e botões</li>' +
+                '<li><span class="kbd">Alt+1</span> a <span class="kbd">Alt+6</span> — Ir para Início, Simulados, Criar, Partilhar, Conta ou Acessibilidade</li>' +
+                '<li><span class="kbd">1</span> a <span class="kbd">6</span> — Selecionar opção de resposta durante um simulado (fora de caixas de texto)</li>' +
+                '<li><span class="kbd">Esc</span> — Fechar caixas de diálogo abertas</li>' +
+              "</ul>" +
+            "</section>";
+
+          main.innerHTML = html;
+
+          main.querySelectorAll("[data-scale]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.preferences.fontScale = btn.getAttribute("data-scale");
+              state.a11yNotice = "";
+              StorageService.write(STORAGE_KEYS.preferences, state.preferences);
+              applyPreferencesToDom();
+              announce(t("a11yFontLabel") + ": " + btn.textContent);
+              render();
+            });
+          });
+
+          main.querySelectorAll("[data-pref-toggle]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const key = btn.getAttribute("data-pref-toggle");
+              state.preferences[key] = !state.preferences[key];
+              state.a11yNotice = "";
+              StorageService.write(STORAGE_KEYS.preferences, state.preferences);
+              applyPreferencesToDom();
+              announce(btn.getAttribute("data-label") + ": " + (state.preferences[key] ? t("onLabel") : t("offLabel")));
+              render();
+            });
+          });
+
+          document.getElementById("a11y-reset-btn").addEventListener("click", () => {
+            state.preferences = { ...DEFAULT_PREFS, language: state.preferences.language };
+            state.a11yNotice = t("prefsResetMsg");
+            StorageService.write(STORAGE_KEYS.preferences, state.preferences);
+            applyPreferencesToDom();
+            announce(t("prefsResetMsg"));
+            render();
+          });
+        }
+
+        function renderSwitchRow(key, label, desc, checked) {
+          return (
+            '<div class="toggle-row">' +
+              "<div>" +
+                '<div class="field-label" id="lbl-' + key + '">' + escapeHtml(label) + "</div>" +
+                '<div class="field-hint">' + escapeHtml(desc) + "</div>" +
+              "</div>" +
+              '<button type="button" class="switch-btn" role="switch" aria-checked="' + String(Boolean(checked)) + '" aria-labelledby="lbl-' + key + '" data-pref-toggle="' + key + '" data-label="' + escapeHtml(label) + '">' +
+                (checked ? iconSvg("check") : "") +
+                "<span>" + escapeHtml(checked ? t("onLabel") : t("offLabel")) + "</span>" +
+              "</button>" +
+            "</div>"
+          );
+        }
+
+        /* =========================================================================
+           12. MAIN RENDERER & KEYBOARD SHORTCUTS
+           ========================================================================= */
+        function render() {
+          try {
+            renderHeader();
+            renderFooter();
+            const main = document.getElementById("main-content");
+            let errBanner = "";
+            if (state.globalError) {
+              errBanner =
+                '<div class="alert alert-error" role="alert">' +
+                  '<span class="alert-icon">' + iconSvg("warn") + "</span>" +
+                  '<div class="alert-body">' +
+                    '<div class="alert-title">' + escapeHtml(t("unexpectedErrorTitle")) + "</div>" +
+                    "<div>" + escapeHtml(state.globalError) + "</div>" +
+                  "</div>" +
+                "</div>";
+            }
+
+            if (state.screen === "conta") renderAuthScreen(main);
+            else if (state.screen === "inicio") renderHomeScreen(main);
+            else if (state.screen === "simulados") renderQuizzesScreen(main);
+            else if (state.screen === "criar") renderEditorScreen(main);
+            else if (state.screen === "realizar") renderRunnerScreen(main);
+            else if (state.screen === "resultados") renderResultsScreen(main);
+            else if (state.screen === "partilhar") renderShareScreen(main);
+            else if (state.screen === "acessibilidade") renderA11yScreen(main);
+            else renderHomeScreen(main);
+
+            if (errBanner) {
+              main.insertAdjacentHTML("afterbegin", errBanner);
+            }
+          } catch (err) {
+            const main = document.getElementById("main-content");
+            if (main) {
+              main.innerHTML =
+                '<div class="alert alert-error" role="alert">' +
+                  '<span class="alert-icon">' + iconSvg("warn") + "</span>" +
+                  '<div class="alert-body">' +
+                    '<div class="alert-title">' + escapeHtml(t("unexpectedErrorTitle")) + "</div>" +
+                    "<div>" + escapeHtml(t("unexpectedErrorBody")) + "</div>" +
+                  "</div>" +
+                "</div>";
+            }
+          }
+        }
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeModal();
+            return;
+          }
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+          const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+
+          if (e.altKey && !e.ctrlKey && !e.metaKey) {
+            const routes = { "1": "inicio", "2": "simulados", "3": "criar", "4": "partilhar", "5": "conta", "6": "acessibilidade" };
+            if (routes[e.key]) {
+              e.preventDefault();
+              navigate(routes[e.key]);
+              return;
+            }
+          }
+
+          if (!isTyping && state.screen === "realizar" && state.runner && state.runner.questions.length > 0) {
+            const num = parseInt(e.key, 10);
+            const q = state.runner.questions[state.runner.currentIndex];
+            if (num >= 1 && num <= q.options.length && !e.altKey && !e.ctrlKey && !e.metaKey) {
+              state.runner.answers[state.runner.currentIndex] = num - 1;
+              render();
+              announce(q.options[num - 1]);
+            }
+          }
+        });
+
+        window.addEventListener("hashchange", () => {
+          handleInitialHash();
+          render();
+        });
+
+        /* =========================================================================
+           13. BOOTSTRAP
+           ========================================================================= */
+        loadAllData();
+        applyPreferencesToDom();
+        handleInitialHash();
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,45 +1,57 @@
-#### Plataforma de Exames Simulados e Avaliação com Correção Automática
+# Plataforma de Exames Simulados e Avaliação Automática
 
-Uma solução web completa e versátil para a criação, aplicação e correção automática de exames simulados, testes de conhecimento e avaliações técnicas em tempo real — com importação em massa de questões via Excel e exportação de relatórios detalhados em PDF. 
+Uma plataforma web para criar, aplicar e corrigir exames simulados, testes de conhecimentos e avaliações técnicas. Com importação de perguntas a partir de Excel ou CSV e relatórios em PDF, reúne num só lugar as principais etapas do processo de avaliação.
 
-#### 🎯 O Problema
+## 🎯 O desafio
 
-Tanto no contexto académico como no mundo corporativo, os processos de preparação e avaliação enfrentam desafios significativos que atrasam resultados e consomem recursos: 
+Preparar e avaliar provas pode exigir muito tempo, tanto no ensino como nas empresas:
 
-* **Para estudantes e candidatos:** A dificuldade em encontrar simulados realistas com feedback imediato impede uma autoavaliação eficaz e dificulta a identificação rápida das matérias que exigem mais estudo.
-* **Para professores, formadores e instituições de ensino:** Criar bancos de questões manualmente, corrigir dezenas de testes e compilar pautas ou relatórios de aproveitamento consome horas de trabalho repetitivo, atrasando o acompanhamento pedagógico.
-* **Para empresas e departamentos de Recursos Humanos:** Triar candidatos ou avaliar a retenção de conhecimento em formações internas através de métodos manuais torna os processos de recrutamento e capacitação lentos, dispendiosos e difíceis de documentar.
+ **Estudantes e candidatos** nem sempre encontram simulados com feedback rápido, o que dificulta perceber em que matérias devem concentrar o estudo.
+ **Professores e formadores** gastam horas a criar perguntas, corrigir provas e organizar resultados.
+ **Instituições de ensino e equipas de Recursos Humanos** precisam de formas consistentes de avaliar várias pessoas e manter os resultados documentados.
 
-#### ✨ Os Benefícios
+## 💡 A solução
 
-A nossa plataforma transforma a experiência de avaliação para todos os envolvidos, gerando impacto direto na produtividade, na aprendizagem e na gestão documental: 
+A plataforma automatiza tarefas repetitivas e ajuda a transformar os resultados de cada prova em informação útil. É possível preparar perguntas em folha de cálculo, aplicar avaliações com controlo de tempo e consultar o desempenho após a submissão.
 
-* **Avaliação Instantânea e Imparcial:** O motor de correção automática calcula classificações no momento da submissão, eliminando erros humanos e esperas desnecessárias.
-* **Criação Rápida de Provas via Excel:** Professores, formadores e equipas de RH poupam tempo precioso ao importar centenas de perguntas e respostas de uma só vez a partir de folhas de cálculo.
-* **Documentação Profissional em PDF:** Facilita o arquivo, a partilha e a apresentação de resultados através de relatórios de desempenho prontos a imprimir ou enviar.
-* **Diagnóstico Preciso de Desempenho:** Relatórios claros mostram taxas de acerto, pontos fortes e lacunas de conhecimento, seja para orientar o estudo individual ou para selecionar os melhores talentos.
-* **Escalabilidade e Flexibilidade:** Permite aplicar provas desde pequenos grupos de alunos até centenas de candidatos em simultâneo, mantendo a mesma rapidez e fiabilidade.
+## ✨ Principais benefícios
 
-#### 💡 A Proposta de Valor
+⚡ **Correção rápida e consistente:** as respostas são avaliadas automaticamente após a submissão.
+📥 **Importação em massa:** carregue perguntas, opções, respostas corretas e explicações a partir de ficheiros Excel ou CSV.
+📄 **Relatórios em PDF:** consulte e partilhe resultados num formato organizado e pronto para guardar ou imprimir.
+🎯 **Feedback útil:** identifique respostas certas e erradas e reveja as explicações para orientar o estudo.
+🌐 **Flexibilidade de utilização:** adapte as provas a estudantes, turmas, candidatos ou formações internas.
 
-Ao contrário de ferramentas genéricas de formulários ou métodos tradicionais em papel, a nossa plataforma oferece **um ecossistema integrado de preparação, avaliação e gestão de resultados**. Unimos a facilidade de carregar bancos de questões em Excel, a rapidez da correção automática em tempo real e a formalidade dos relatórios em PDF — transformando cada teste realizado num diagnóstico imediato, objetivo e documentado para escolas, empresas e utilizadores individuais. 
+## 👥 Para quem é
 
-#### 👥 Perfis de Utilização
+🎓 **Estudantes e candidatos** que se preparam para exames, concursos ou certificações.
+🧑‍🏫 **Professores e formadores** que criam provas e acompanham o progresso dos participantes.
+🏫 **Instituições de ensino** que pretendem organizar simulados e registar resultados.
+🏢 **Empresas e equipas de Recursos Humanos** que aplicam avaliações técnicas ou verificam conhecimentos em formações.
 
-* **Estudantes e Candidatos:** Treino intensivo para exames nacionais, provas de ingresso, concursos públicos e certificações profissionais com feedback na hora e comprovativo de desempenho em PDF.
-* **Professores e Formadores:** Importação rápida de testes a partir do Excel, gestão de bancos de questões e emissão de relatórios de avaliação por aluno ou turma.
-* **Instituições de Ensino:** Padronização de simulados internos e documentação formal do rendimento académico.
-* **Empresas e Recursos Humanos:** Aplicação de testes técnicos em processos de recrutamento, avaliação de formações corporativas e geração de relatórios individuais para dossiês de candidatura.
+## 🚀 Funcionalidades
 
-#### 🚀 Funcionalidades Principais
+✅ Correção automática e cálculo de pontuações.
+🔤 Suporte para perguntas de escolha múltipla e verdadeiro/falso.
+📊 Importação de perguntas através de ficheiros `.xlsx` e `.csv`.
+📝 Inclusão de opções, respostas corretas e explicações nas perguntas.
+⏱️ Temporizador para provas com duração definida.
+🔍 Revisão das respostas e consulta do gabarito comentado após a prova.
+📑 Exportação de relatórios de desempenho em PDF.
 
-* **Motor de Correção Automática:** Cálculo imediato de pontuação com suporte a múltiplos formatos de questões (escolha múltipla, verdadeiro/falso, entre outros).
-* **Importação em Massa via Excel (.xlsx / .csv):** Carregamento rápido e estruturado de enunciados, opções de resposta, soluções corretas e explicações diretamente a partir de folhas de cálculo.
-* **Exportação de Relatórios em PDF:** Geração automática de documentos organizados com notas, estatísticas de acerto/erro e revisão das respostas para arquivo ou partilha.
-* **Gabarito Comentado e Revisão:** Explicação detalhada das respostas após a conclusão da prova para consolidar a aprendizagem.
-* **Controlo de Tempo e Ambiente de Prova:** Temporizador integrado para simular condições reais de exame ou triagem técnica.
+## 🧩 Proposta de valor
 
-#### 🛠️ Tecnologias Utilizadas
+Em vez de usar ferramentas separadas para preparar perguntas, aplicar provas e organizar resultados, a plataforma integra estas etapas num único fluxo. Assim, reduz o trabalho manual e facilita o acesso a feedback e documentação sobre cada avaliação.
+
+## 🛠️ Tecnologias previstas
+
+📊 **Leitura de folhas de cálculo:** SheetJS, `openpyxl` ou PhpSpreadsheet.
+📄 **Geração de PDF:** jsPDF, ReportLab ou DomPDF.
+
+> As bibliotecas apresentadas são opções tecnológicas e podem variar conforme a implementação do projeto.
 
 
-* **Processamento de Ficheiros:** Bibliotecas de leitura de Excel (SheetJS / openpyxl / PhpSpreadsheet) e geração de PDF (jsPDF / ReportLab / DomPDF)
+
+
+
+
